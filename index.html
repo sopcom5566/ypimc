@@ -1,1895 +1,360 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YPIMC | 延平中學虛擬校園計畫</title>
+    <title>YPIMC | 延平中學 1:1 虛擬校園計畫</title>
     <meta name="description" content="歷時數月實地丈量，以二十多萬顆方塊 1:1 砌出延平記憶。伺服器《YPIMC LIVE》將於 2027 年 6 月正式開放。">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Inter & Noto Sans TC -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-
-    <!-- GSAP & ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Inter"', '"Noto Sans TC"', 'sans-serif'],
-                        display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', '"Noto Sans TC"', 'sans-serif'],
-                    },
-                    colors: {
-                        apple: {
-                            white: '#FFFFFF',
-                            gray: '#F5F5F7',
-                            ink: '#1D1D1F',
-                            secondary: '#86868B',
-                            muted: '#D2D2D7',
-                            blue: '#0071E3',
-                            'blue-hover': '#0077ED',
-                            emerald: '#0D9488',
-                            mint: '#CBE8BA',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        :root {
-            --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
-            --bg-white: #FFFFFF;
-            --bg-gray: #F5F5F7;
-            --ink: #1D1D1F;
-            --secondary: #86868B;
-            --blue: #0071E3;
-            --emerald: #0D9488;
-        }
-
-        html, body {
-            max-width: 100%;
-            overflow-x: clip;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Noto Sans TC", sans-serif;
-            background-color: #FFFFFF;
-            color: #1D1D1F;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        /* Minimalist Apple Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #F5F5F7; }
-        ::-webkit-scrollbar-thumb { background: #C7C7CC; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #86868B; }
-
-        /* Sticky Frosted-Glass Sub-Nav */
-        .apple-subnav {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-        }
-
-        /* Monumental Fluid Typography */
-        .hero-headline {
-            font-size: clamp(3.2rem, 8.5vw, 7.5rem);
-            line-height: 1.04;
-            letter-spacing: -0.035em;
-            font-weight: 800;
-        }
-
-        .manifesto-headline {
-            font-size: clamp(2rem, 4.8vw, 4.25rem);
-            line-height: 1.24;
-            letter-spacing: -0.03em;
-            font-weight: 800;
-        }
-
-        .act-headline {
-            font-size: clamp(2.5rem, 6vw, 5.5rem);
-            line-height: 1.05;
-            letter-spacing: -0.032em;
-            font-weight: 800;
-        }
-
-        .section-headline {
-            font-size: clamp(2.25rem, 4.8vw, 4rem);
-            line-height: 1.08;
-            letter-spacing: -0.03em;
-            font-weight: 800;
-        }
-
-        /* Masked Line-by-Line Clip-Path Reveal */
-        .clip-mask-line {
-            overflow: hidden;
-            display: block;
-            padding-bottom: 0.06em;
-        }
-        .clip-mask-inner {
-            display: block;
-            will-change: transform, clip-path;
-        }
-
-        /* Subtle Architectural Blueprint Grid & Crosshairs */
-        .architectural-grid {
-            background-image:
-                linear-gradient(to right, rgba(29, 29, 31, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(29, 29, 31, 0.035) 1px, transparent 1px);
-            background-size: 64px 64px;
-            mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 35%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 35%, transparent 100%);
-        }
-
-        /* Scroll-Lit Manifesto Lines */
-        .manifesto-line {
-            color: #D2D2D7;
-            display: block;
-            transition: color 0.45s var(--apple-ease), transform 0.55s var(--apple-ease);
-            transform: translateY(6px);
-        }
-        .manifesto-line.is-lit {
-            color: #1D1D1F;
-            transform: translateY(0);
-        }
-        .manifesto-line.is-lit .manifesto-accent {
-            color: #0D9488;
-        }
-        .manifesto-accent {
-            color: inherit;
-            transition: color 0.45s var(--apple-ease);
-        }
-
-        /* Apple Pro Bento Card */
-        .apple-bento-card {
-            border-radius: 28px;
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            transition: transform 0.5s var(--apple-ease), box-shadow 0.5s var(--apple-ease);
-        }
-        @media (hover: hover) {
-            .apple-bento-card:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 24px 52px rgba(0, 0, 0, 0.06);
-            }
-        }
-
-        /* GTA VI-Inspired Editorial Screenshot Card */
-        .gta-shot-card {
-            border-radius: 24px;
-            border: 1px solid rgba(0, 0, 0, 0.07);
-            transition: transform 0.55s var(--apple-ease), box-shadow 0.55s var(--apple-ease);
-        }
-        @media (min-width: 768px) {
-            .gta-shot-card {
-                border-radius: 28px;
-            }
-        }
-        .gta-shot-img {
-            transition: transform 0.65s var(--apple-ease);
-            will-change: transform;
-        }
-        @media (hover: hover) {
-            .gta-shot-card:hover {
-                box-shadow: 0 28px 60px rgba(0, 0, 0, 0.11);
-            }
-            .gta-shot-card:hover .gta-shot-img {
-                transform: scale(1.03);
-            }
-        }
-
-        /* Frosted Play Button Badge */
-        .frosted-play-badge {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            transition: transform 0.45s var(--apple-ease), background-color 0.3s ease;
-        }
-        .group:hover .frosted-play-badge {
-            transform: scale(1.08);
-            background: rgba(255, 255, 255, 0.98);
-        }
-
-        /* Smooth FAQ Accordion */
-        .faq-panel {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.42s var(--apple-ease);
-        }
-        .faq-item.is-open .faq-panel {
-            grid-template-rows: 1fr;
-        }
-        .faq-panel-inner {
-            overflow: hidden;
-        }
-        .faq-icon {
-            transition: transform 0.38s var(--apple-ease);
-        }
-        .faq-item.is-open .faq-icon {
-            transform: rotate(45deg);
-        }
-
-        /* Mobile Slide-Down Drawer */
-        .mobile-menu-drawer {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: max-height 0.42s var(--apple-ease), opacity 0.3s ease;
-        }
-        .mobile-menu-drawer.is-open {
-            max-height: 400px;
-            opacity: 1;
-        }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310b981'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='central' font-family='sans-serif' font-weight='900' font-size='28' fill='%23032219'%3EYP%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="selection:bg-apple-blue selection:text-white">
+<body>
 
     <!-- =====================================================================
-         1. STICKY FROSTED-GLASS SUB-NAV + TOP SCROLL PROGRESS BAR
+         1. ORIGIN REALMS-STYLE PURE BLACK TOP NAVIGATION
          ===================================================================== -->
-    <header class="fixed top-0 left-0 right-0 z-50 apple-subnav">
-        <!-- Thin Top Scroll Progress Indicator (2px) -->
-        <div class="w-full h-[2px] bg-black/[0.04] overflow-hidden" aria-hidden="true">
-            <div id="scroll-progress-bar"
-                 class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-apple-blue to-apple-emerald will-change-transform">
-            </div>
-        </div>
-
-        <div class="max-w-[1160px] mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
-            <!-- Left: Clean Apple-Style Wordmark -->
-            <a href="#hero" class="flex items-center min-h-[44px] pr-2 shrink-0 group" aria-label="YPIMC 首頁">
-                <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-apple-ink transition-opacity duration-200 group-hover:opacity-70">
-                    YPIMC
-                </span>
-            </a>
-
-            <!-- Center/Right Desktop Anchors + Primary Pill CTA -->
-            <div class="hidden md:flex items-center gap-7">
-                <nav class="flex items-center gap-6 text-[13px] font-medium text-apple-ink/80" aria-label="主導覽列">
-                    <a href="#manifesto" class="hover:text-apple-ink transition-colors py-2">核心宣言</a>
-                    <a href="#three-acts" class="hover:text-apple-ink transition-colors py-2">三大亮點</a>
-                    <a href="#screenshots" class="hover:text-apple-ink transition-colors py-2">實景截圖</a>
-                    <a href="#highlights" class="hover:text-apple-ink transition-colors py-2">重點一覽</a>
-                    <a href="#milestones" class="hover:text-apple-ink transition-colors py-2">開發歷程</a>
-                    <a href="#faq" class="hover:text-apple-ink transition-colors py-2">常見問題</a>
+    <header class="site-header">
+        <div class="container nav-bar">
+            <div class="nav-left">
+                <a href="index.html" class="brand-chip" aria-label="YPIMC 首頁">
+                    <span class="brand-cube" aria-hidden="true">YP</span>
+                    <span>YPIMC</span>
+                </a>
+                <nav class="nav-links" aria-label="主導覽列">
+                    <a href="index.html" class="nav-link is-active" id="nav-home">首頁</a>
+                    <a href="news.html" class="nav-link" id="nav-news">開發日誌</a>
+                    <a href="guides.html" class="nav-link" id="nav-guides">校園指南</a>
+                    <a href="gallery.html" class="nav-link" id="nav-gallery">實景影音</a>
                 </nav>
-                <button type="button"
-                        onclick="openTheaterModal('GZqicEcCrY0')"
-                        class="min-h-[36px] px-4 py-1.5 rounded-full bg-apple-blue hover:bg-apple-blue-hover text-white text-xs font-medium tracking-tight transition-colors">
-                    觀看預告片
-                </button>
             </div>
 
-            <!-- Mobile Compact Bar: Primary CTA Pill + Hamburger Toggle -->
-            <div class="flex md:hidden items-center gap-2">
-                <button type="button"
-                        onclick="openTheaterModal('GZqicEcCrY0')"
-                        class="min-h-[38px] px-4 rounded-full bg-apple-blue hover:bg-apple-blue-hover text-white text-xs font-medium transition-colors">
-                    觀看預告片
+            <div class="nav-right">
+                <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="social-square-btn ig" id="header-ig-btn" aria-label="YPIMC 官方 Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="social-square-btn yt" id="header-yt-btn" aria-label="YPIMC 官方 YouTube">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                </a>
+                <button type="button" class="server-ip-btn" id="header-ip-btn" onclick="copyServerAddress()">
+                    <span>YPIMC LIVE • 2027.06</span>
+                    <span class="server-ip-count" data-cd-pill>---天</span>
                 </button>
-                <button type="button"
-                        id="mobile-menu-toggle"
-                        aria-label="切換導覽選單"
-                        aria-expanded="false"
-                        class="w-11 h-11 rounded-full text-apple-ink hover:bg-black/5 flex items-center justify-center transition-colors">
-                    <svg id="hamburger-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" d="M4 8.5h16M4 15.5h16"/>
-                    </svg>
-                    <svg id="hamburger-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
-                    </svg>
+                <button type="button" class="mobile-toggle-btn" id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Slide-Down Drawer -->
-        <div id="mobile-menu-drawer" class="mobile-menu-drawer md:hidden bg-white/95 border-t border-black/[0.06] px-5">
-            <nav class="py-3 flex flex-col divide-y divide-black/[0.06] text-[15px] font-medium text-apple-ink" aria-label="手機版導覽選單">
-                <a href="#manifesto" class="mobile-drawer-link min-h-[46px] flex items-center justify-between">
-                    <span>核心宣言</span><span class="text-apple-secondary text-xs">&rsaquo;</span>
-                </a>
-                <a href="#three-acts" class="mobile-drawer-link min-h-[46px] flex items-center justify-between">
-                    <span>三大亮點</span><span class="text-apple-secondary text-xs">&rsaquo;</span>
-                </a>
-                <a href="#screenshots" class="mobile-drawer-link min-h-[46px] flex items-center justify-between">
-                    <span>實景截圖</span><span class="text-apple-secondary text-xs">&rsaquo;</span>
-                </a>
-                <a href="#highlights" class="mobile-drawer-link min-h-[46px] flex items-center justify-between">
-                    <span>重點一覽</span><span class="text-apple-secondary text-xs">&rsaquo;</span>
-                </a>
-                <a href="#milestones" class="mobile-drawer-link min-h-[46px] flex items-center justify-between">
-                    <span>開發歷程</span><span class="text-apple-secondary text-xs">&rsaquo;</span>
-                </a>
-                <a href="#faq" class="mobile-drawer-link min-h-[46px] flex items-center justify-between">
-                    <span>常見問題</span><span class="text-apple-secondary text-xs">&rsaquo;</span>
-                </a>
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer">
+            <nav class="mobile-nav-list" aria-label="行動版導覽">
+                <a href="index.html" class="nav-link is-active"><span>首頁 HOME</span><span>›</span></a>
+                <a href="news.html" class="nav-link"><span>開發日誌 NEWS</span><span>›</span></a>
+                <a href="guides.html" class="nav-link"><span>校園指南 GUIDES</span><span>›</span></a>
+                <a href="gallery.html" class="nav-link"><span>實景影音 GALLERY</span><span>›</span></a>
             </nav>
+            <div class="mobile-drawer-actions">
+                <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="social-square-btn ig" aria-label="Instagram">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <button type="button" class="server-ip-btn" onclick="copyServerAddress()">
+                    <span>YPIMC LIVE • 2027.06</span>
+                    <span class="server-ip-count" data-cd-pill>---天</span>
+                </button>
+            </div>
         </div>
     </header>
 
     <main>
+        <!-- =================================================================
+             2. FULL-BLEED VIGNETTE HERO ARTWORK (Uncluttered 3D Campus Scene)
+             ================================================================= -->
+        <section class="hero-vignette-section">
+            <div class="container">
+                <div class="hero-artwork-frame">
+                    <img id="hero-main-img"
+                         src="images/1.png"
+                         alt="暮色正門校舍 — 夕陽餘暉灑落建國南路街口"
+                         class="hero-artwork-img">
+                    <div class="hero-vignette-mask" aria-hidden="true"></div>
+
+                    <!-- Subtle Corner Scene Switcher -->
+                    <div class="hero-scene-controls" role="tablist" aria-label="切換校園實景">
+                        <button type="button" class="scene-dot-btn is-active" onclick="switchHeroScene(0)">正門暮色</button>
+                        <button type="button" class="scene-dot-btn" onclick="switchHeroScene(1)">雙棟校舍</button>
+                        <button type="button" class="scene-dot-btn" onclick="switchHeroScene(2)">轉角林蔭</button>
+                        <button type="button" class="scene-dot-btn" onclick="switchHeroScene(3)">中庭操場</button>
+                    </div>
+                </div>
+
+                <div class="hero-pitch">
+                    <h1 class="hero-title">重塑延平。群起喝采之地。</h1>
+                    <p class="hero-subtitle">
+                        歷時數月實地丈量，以二十多萬顆方塊 1:1 砌出延平記憶。從校門磁磚到操場跑道精準還原，伺服器《YPIMC LIVE》將於 2027 年 6 月正式開放。
+                    </p>
+                    <div class="hero-cta-row">
+                        <button type="button" class="btn-amber" id="hero-watch-concept-btn" onclick="openTheaterModal('GZqicEcCrY0')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            <span>觀看《YPIMC LIVE》概念片</span>
+                        </button>
+                        <a href="guides.html" class="btn-dark" id="hero-explore-guides-btn">
+                            <span>探索校園指南</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- =================================================================
-             2. HERO SECTION WITH PARALLAX & SCRUBBED PORTAL EXPANSION (#FFFFFF)
+             3. YPIMC NEWS & UPDATES (Origin Realms Featured Split + 3-Col Grid)
              ================================================================= -->
-        <section id="hero" class="relative bg-apple-white pt-28 sm:pt-36 pb-20 sm:pb-32 overflow-hidden">
-            <!-- Architectural Grid Backdrop -->
-            <div class="absolute inset-0 architectural-grid pointer-events-none" aria-hidden="true"></div>
-
-            <!-- Giant Horizontal Scrubbed Watermark ("YPIMC LIVE") -->
-            <div class="absolute top-24 sm:top-28 left-0 right-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-                <div id="hero-watermark"
-                     class="font-display font-black text-[24vw] leading-none tracking-tighter text-black/[0.03] whitespace-nowrap will-change-transform">
-                    YPIMC LIVE
+        <section class="section-block" id="latest-news">
+            <div class="container">
+                <div class="section-heading-center">
+                    <h2 class="section-title">YPIMC 最新動態</h2>
+                    <p class="section-subtitle">掌握延平虛擬校園的最新開發進度、官方紀錄片與開服消息！</p>
                 </div>
-            </div>
 
-            <!-- Hero Copy Block (Scales down & fades with depth blur as Cinema Stage expands) -->
-            <div id="hero-copy-block" class="relative z-10 max-w-[1060px] mx-auto px-5 sm:px-8 text-center will-change-transform">
-                <!-- Giant Display Headline with Masked Line-by-Line Clip-Path Upward Reveal -->
-                <h1 class="font-display hero-headline text-apple-ink mb-6 sm:mb-7">
-                    <span class="clip-mask-line">
-                        <span class="clip-mask-inner hero-clip-line">重塑延平。</span>
-                    </span>
-                    <span class="clip-mask-line">
-                        <span class="clip-mask-inner hero-clip-line text-apple-ink/90">群起喝采之地。</span>
-                    </span>
-                </h1>
-
-                <!-- Concise Subtitle -->
-                <p class="hero-fade text-base sm:text-xl md:text-[23px] font-normal text-apple-secondary max-w-2xl mx-auto leading-relaxed mb-9 sm:mb-11">
-                    歷時數月實地丈量，以二十多萬顆方塊 1:1 砌出延平記憶。伺服器《YPIMC LIVE》將於 2027 年 6 月正式開放。
-                </p>
-
-                <!-- Dual Apple CTAs -->
-                <div class="hero-fade flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7 mb-14 sm:mb-20">
-                    <button type="button"
-                            onclick="openTheaterModal('GZqicEcCrY0')"
-                            class="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-full bg-apple-blue hover:bg-apple-blue-hover text-white text-[15px] sm:text-base font-medium transition-colors inline-flex items-center justify-center gap-2">
-                        <span>觀看《YPIMC LIVE》概念片</span>
-                    </button>
-
-                    <button type="button"
-                            onclick="openTheaterModal('FOpiZEy4mGs')"
-                            class="min-h-[44px] px-4 py-2 text-apple-blue hover:underline text-[15px] sm:text-base font-medium inline-flex items-center justify-center gap-1">
-                        <span>觀看建造紀錄片</span>
-                        <span aria-hidden="true">&rsaquo;</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Expanding 16:9 Cinema Stage Card -->
-            <div class="relative z-10 w-full px-4 sm:px-6 flex justify-center">
-                <div id="hero-cinema-card"
-                     class="hero-fade w-full md:w-[78%] max-w-[1680px] aspect-video rounded-[24px] md:rounded-[32px] overflow-hidden bg-apple-ink relative group shadow-[0_28px_72px_rgba(0,0,0,0.14)] border border-black/[0.08] will-change-transform">
-
-                    <!-- Clickable Video Canvas -->
-                    <div id="hero-stage-trigger"
-                         onclick="openActiveStageVideo()"
-                         role="button"
-                         tabindex="0"
-                         aria-label="播放精選影片"
-                         onkeydown="if(event.key==='Enter'||event.key===' ')openActiveStageVideo()"
-                         class="w-full h-full relative cursor-pointer">
-                        <img id="hero-stage-poster"
-                             src="https://img.youtube.com/vi/GZqicEcCrY0/maxresdefault.jpg"
-                             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/GZqicEcCrY0/hqdefault.jpg';"
-                             alt="《YPIMC LIVE》氛圍概念展示"
-                             class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]">
-
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-
-                        <!-- Center Frosted Play Badge -->
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="frosted-play-badge w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center text-apple-ink shadow-xl">
-                                <svg class="w-6 h-6 sm:w-8 sm:h-8 ml-1 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M8 5v14l11-7z"/>
-                                </svg>
-                            </div>
+                <!-- Featured 2-Column Split Post -->
+                <article class="featured-post-split">
+                    <div class="post-thumb-wrap" onclick="openTheaterModal('GZqicEcCrY0')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openTheaterModal('GZqicEcCrY0')" aria-label="播放《YPIMC LIVE》氛圍概念展示">
+                        <img src="https://img.youtube.com/vi/GZqicEcCrY0/maxresdefault.jpg"
+                             onerror="this.onerror=null;this.src='images/1.png';"
+                             alt="《YPIMC LIVE》氛圍概念展示封面"
+                             class="post-thumb-img">
+                        <div class="play-pill-overlay">
+                            <span class="play-circle">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
                         </div>
                     </div>
 
-                    <!-- Stage Bottom Bar: Video Caption + Clean Preview Pill Switcher -->
-                    <div class="absolute bottom-3.5 left-4 right-4 sm:bottom-7 sm:left-8 sm:right-8 flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 pointer-events-none">
-                        <div class="text-white pointer-events-auto cursor-pointer" onclick="openActiveStageVideo()">
-                            <p id="hero-stage-meta" class="text-[11px] sm:text-xs font-medium text-white/80 mb-1">
-                                2026 / 11 / 07 發布 &bull; 概念預告
-                            </p>
-                            <p id="hero-stage-title" class="text-base sm:text-2xl font-bold tracking-tight">
-                                《YPIMC LIVE》氛圍概念展示
-                            </p>
+                    <div class="featured-post-body">
+                        <div class="post-meta-line">
+                            <span class="meta-tag amber">概念預告</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2026 年 11 月 07 日</span>
                         </div>
-
-                        <!-- Clean Pill Switcher -->
-                        <div class="inline-flex items-center p-1 rounded-full bg-black/55 backdrop-blur-xl border border-white/15 pointer-events-auto self-start lg:self-auto" role="tablist" aria-label="切換預覽影片">
-                            <button type="button"
-                                    id="stage-tab-GZqicEcCrY0"
-                                    onclick="switchHeroStageVideo('GZqicEcCrY0')"
-                                    role="tab"
-                                    aria-selected="true"
-                                    class="min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-apple-ink shadow-sm">
-                                《YPIMC LIVE》氛圍概念展示
+                        <h3>《YPIMC LIVE》氛圍概念展示正式公開</h3>
+                        <p>
+                            記憶或許會隨時間褪色，但在這裡，每一塊磚瓦都永恆不朽。跟隨黃昏光影穿梭建國南路街口、進英樓走廊與四面環抱的紅色跑道，搶先感受 2027 年開服的沉浸校園氛圍。
+                        </p>
+                        <div style="display:flex;align-items:center;gap:1.35rem;flex-wrap:wrap;">
+                            <button type="button" class="read-more-link" onclick="openTheaterModal('GZqicEcCrY0')">
+                                <span>立即播放概念片</span>
+                                <span aria-hidden="true">→</span>
                             </button>
-                            <button type="button"
-                                    id="stage-tab-FOpiZEy4mGs"
-                                    onclick="switchHeroStageVideo('FOpiZEy4mGs')"
-                                    role="tab"
-                                    aria-selected="false"
-                                    class="min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium transition-all text-white/85 hover:text-white">
-                                《延平建造之路》紀錄片
+                            <button type="button" class="read-more-link" style="color:#a1a1aa;" onclick="openNewsArticle('concept2026')">
+                                <span>閱讀日誌全文</span>
                             </button>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
+                </article>
 
-        <!-- =================================================================
-             3. BOLD FULL-PAGE KINETIC MANIFESTO & OPPOSING MARQUEE BANDS (#FFFFFF)
-             ================================================================= -->
-        <section id="manifesto" class="relative bg-apple-white py-28 sm:py-44 overflow-hidden border-t border-black/[0.04]">
-            <!-- Opposing Scroll-Scrubbed Architectural Marquee Band 1 (Moves Left) -->
-            <div class="pointer-events-none select-none overflow-hidden mb-10 sm:mb-16" aria-hidden="true">
-                <div id="marquee-band-left"
-                     class="font-display font-black text-[13vw] sm:text-[9vw] leading-none tracking-tight text-[#F0F0F3] whitespace-nowrap will-change-transform">
-                    1:1 SCALE DIGITAL CAMPUS &bull; 200,000+ BLOCKS &bull; 1:1 SCALE DIGITAL CAMPUS &bull; 200,000+ BLOCKS &bull;
-                </div>
-            </div>
-
-            <!-- Centerpiece Sequential Scroll-Lit Statement -->
-            <div class="relative z-10 max-w-[1060px] mx-auto px-5 sm:px-8 text-center my-6 sm:my-10">
-                <h2 class="sr-only">YPIMC 核心宣言</h2>
-                <div id="manifesto-lines-wrap" class="font-display manifesto-headline space-y-2.5 sm:space-y-4">
-                    <span class="manifesto-line">記憶或許會隨時間褪色。</span>
-                    <span class="manifesto-line">但在這裡，<span class="manifesto-accent">每一塊磚瓦都永恆不朽。</span></span>
-                    <span class="manifesto-line">從校門磁磚到操場跑道，精準還原。</span>
-                    <span class="manifesto-line"><span class="manifesto-accent">2027 年 6 月</span>，伺服器正式開啟。</span>
-                </div>
-            </div>
-
-            <!-- Opposing Scroll-Scrubbed Architectural Marquee Band 2 (Moves Right) -->
-            <div class="pointer-events-none select-none overflow-hidden mt-10 sm:mt-16" aria-hidden="true">
-                <div id="marquee-band-right"
-                     class="font-display font-black text-[13vw] sm:text-[9vw] leading-none tracking-tight text-[#F0F0F3] whitespace-nowrap -translate-x-1/3 will-change-transform">
-                    YPIMC LIVE 2027.06 &bull; YANPING HIGH SCHOOL &bull; YPIMC LIVE 2027.06 &bull; YANPING HIGH SCHOOL &bull;
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             4. BOLD FULL-SCREEN PINNED 3-ACT KEYNOTE STAGE (#F5F5F7)
-             ================================================================= -->
-        <section id="three-acts" class="bg-apple-gray relative">
-            <div id="three-acts-stage" class="relative w-full min-h-screen flex flex-col justify-center py-20 md:py-0 px-5 sm:px-8 overflow-hidden">
-
-                <!-- Subtle Architectural Blueprint Crosshairs -->
-                <div class="hidden md:block absolute top-12 left-12 w-6 h-6 pointer-events-none text-black/15" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2v20M2 12h20"/></svg>
-                </div>
-                <div class="hidden md:block absolute bottom-12 left-12 w-6 h-6 pointer-events-none text-black/15" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2v20M2 12h20"/></svg>
-                </div>
-                <div class="hidden md:block absolute top-12 right-12 w-6 h-6 pointer-events-none text-black/15" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2v20M2 12h20"/></svg>
-                </div>
-                <div class="hidden md:block absolute bottom-12 right-12 w-6 h-6 pointer-events-none text-black/15" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2v20M2 12h20"/></svg>
-                </div>
-
-                <!-- Massive 32vw Background Counter ("01" -> "02" -> "03") -->
-                <div class="absolute inset-0 flex items-center justify-center md:justify-end md:pr-14 pointer-events-none select-none" aria-hidden="true">
-                    <span id="act-bg-number" class="font-display font-black text-[44vw] md:text-[32vw] leading-none tracking-tighter text-black/[0.04] will-change-transform">
-                        01
-                    </span>
-                </div>
-
-                <!-- Right-Edge Vertical Apple-Style Progress Pill Indicator (Desktop) -->
-                <div class="hidden md:flex flex-col items-center gap-3 fixed-local absolute right-8 top-1/2 -translate-y-1/2 z-20" aria-hidden="true">
-                    <div class="px-2.5 py-3 rounded-full bg-white/85 backdrop-blur-md border border-black/[0.07] shadow-sm flex flex-col items-center gap-2.5">
-                        <span id="act-pill-label" class="font-display text-[11px] font-bold tracking-tight text-apple-ink tabular-nums">
-                            01 / 03
-                        </span>
-                        <div class="w-1 h-16 rounded-full bg-black/10 overflow-hidden">
-                            <div id="act-pill-bar" class="w-full h-1/3 rounded-full bg-apple-emerald transition-all duration-300"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Acts Container: Pinned Dramatic Blur-to-Sharp & Scale on Desktop / Stacked Cards on Mobile -->
-                <div class="relative z-10 max-w-[1060px] w-full mx-auto md:h-[380px] flex flex-col md:block gap-8">
-
-                    <!-- Act 01 -->
-                    <article id="act-card-1" class="act-card md:absolute md:inset-0 flex flex-col justify-center bg-apple-white md:bg-transparent p-8 sm:p-10 md:p-0 rounded-[28px] md:rounded-none border border-black/[0.05] md:border-none will-change-transform">
-                        <p class="text-xs sm:text-sm font-semibold tracking-wide text-apple-emerald mb-3.5">
-                            01 — 建築工藝
-                        </p>
-                        <h3 class="font-display act-headline text-apple-ink mb-5">
-                            二十萬顆方塊。實地丈量。
-                        </h3>
-                        <p class="text-base sm:text-xl md:text-2xl text-apple-secondary font-normal max-w-2xl leading-relaxed">
-                            從校門口經典磁磚、操場跑道紋理到教室課桌椅，主體校舍已 100% 竣工。
-                        </p>
-                    </article>
-
-                    <!-- Act 02 -->
-                    <article id="act-card-2" class="act-card md:absolute md:inset-0 flex flex-col justify-center md:opacity-0 md:pointer-events-none bg-apple-white md:bg-transparent p-8 sm:p-10 md:p-0 rounded-[28px] md:rounded-none border border-black/[0.05] md:border-none will-change-transform">
-                        <p class="text-xs sm:text-sm font-semibold tracking-wide text-apple-emerald mb-3.5">
-                            02 — 持續鮮活
-                        </p>
-                        <h3 class="font-display act-headline text-apple-ink mb-5">
-                            四季校園。持續更新。
-                        </h3>
-                        <p class="text-base sm:text-xl md:text-2xl text-apple-secondary font-normal max-w-2xl leading-relaxed">
-                            建築落成只是起點。團隊將隨校慶、聖誕晚會等校園節日，推出限時主題裝飾與彩蛋。
-                        </p>
-                    </article>
-
-                    <!-- Act 03 -->
-                    <article id="act-card-3" class="act-card md:absolute md:inset-0 flex flex-col justify-center md:opacity-0 md:pointer-events-none bg-apple-white md:bg-transparent p-8 sm:p-10 md:p-0 rounded-[28px] md:rounded-none border border-black/[0.05] md:border-none will-change-transform">
-                        <p class="text-xs sm:text-sm font-semibold tracking-wide text-apple-emerald mb-3.5">
-                            03 — 盛大開服
-                        </p>
-                        <h3 class="font-display act-headline text-apple-ink mb-5">
-                            群起喝采之地。
-                        </h3>
-                        <p class="text-base sm:text-xl md:text-2xl text-apple-secondary font-normal max-w-2xl leading-relaxed">
-                            《YPIMC LIVE》預計於 2027 年 6 月前後正式開放，邀請所有延平人與建築玩家連線相聚。
-                        </p>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             4.5 GTA VI-INSPIRED EDITORIAL SCREENSHOT MOSAIC ("校園實景" ON #FFFFFF)
-             ================================================================= -->
-        <section id="screenshots" class="bg-apple-white py-24 sm:py-36 px-5 sm:px-8 border-t border-black/[0.04]">
-            <div class="max-w-[1200px] mx-auto">
-                <!-- Apple-Style Section Header -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 shot-header-reveal">
-                    <div>
-                        <p class="text-xs sm:text-sm font-semibold tracking-wide text-apple-emerald mb-2">
-                            IN-GAME SCREENSHOTS
-                        </p>
-                        <h2 class="font-display section-headline text-apple-ink">
-                            校園實景。一磚一瓦。
-                        </h2>
-                    </div>
-                    <p class="text-base sm:text-lg text-apple-secondary max-w-md leading-relaxed">
-                        實機光影截圖。點擊任一畫面可進入全螢幕劇院模式檢視建築細節。
-                    </p>
-                </div>
-
-                <!-- Asymmetric GTA VI Editorial Mosaic -->
-                <div class="space-y-8 sm:space-y-12">
-
-                    <!-- Row 1: Full-Width Panoramic Lead Shot (01 / 04) -->
-                    <figure onclick="openScreenshotLightbox(0)"
-                            role="button"
-                            tabindex="0"
-                            onkeydown="if(event.key==='Enter'||event.key===' ')openScreenshotLightbox(0)"
-                            class="gta-shot-card group relative overflow-hidden bg-apple-gray cursor-pointer shot-reveal">
-                        <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden">
-                            <img src="images/1.png"
-                                 onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='images/1.jpg';}else{this.onerror=null;this.src='https://placehold.co/1600x900/F5F5F7/1D1D1F?text=01+%E6%9A%AE%E8%89%B2%E6%AD%A3%E9%96%80%E6%A0%A1%E8%88%8D';}"
-                                 alt="暮色正門校舍 — 夕陽餘暉灑落建國南路街口"
-                                 class="gta-shot-img gta-parallax-img w-full h-[112%] -top-[6%] relative object-cover object-center">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none"></div>
-
-                            <!-- Top-Right Expand Pill -->
-                            <div class="absolute top-4 right-4 sm:top-6 sm:right-6 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md text-apple-ink text-xs font-medium inline-flex items-center gap-1.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                                </svg>
-                                <span>全螢幕檢視</span>
-                            </div>
-
-                            <!-- Bottom Editorial Caption Overlay -->
-                            <figcaption class="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                                <div>
-                                    <p class="font-display text-xs font-semibold tracking-widest text-apple-mint mb-1.5">
-                                        01 / 04 &bull; 建國南路正門
-                                    </p>
-                                    <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-1.5">
-                                        暮色正門校舍
-                                    </h3>
-                                    <p class="text-xs sm:text-base text-white/85 max-w-2xl leading-relaxed">
-                                        夕陽餘暉灑落建國南路街口，垂直「延平中學」金字校徽與紅綠燈路口完整重現。
-                                    </p>
-                                </div>
-                            </figcaption>
-                        </div>
-                    </figure>
-
-                    <!-- Row 2: Asymmetric 7-Col / 5-Col Staggered Duo (02 & 03) -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-start">
-
-                        <!-- Left 7-Col Card (02 / 04) -->
-                        <figure onclick="openScreenshotLightbox(1)"
-                                role="button"
-                                tabindex="0"
-                                onkeydown="if(event.key==='Enter'||event.key===' ')openScreenshotLightbox(1)"
-                                class="md:col-span-7 gta-shot-card group relative overflow-hidden bg-apple-gray cursor-pointer shot-reveal">
-                            <div class="relative aspect-[16/11] w-full overflow-hidden">
-                                <img src="images/2.png"
-                                     onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='images/2.jpg';}else{this.onerror=null;this.src='https://placehold.co/1200x825/F5F5F7/1D1D1F?text=02+%E9%80%B2%E8%8B%B1%E6%A8%93%E8%88%87%E6%98%AD%E9%99%BD%E6%A8%93';}"
-                                     alt="進英樓與昭陽樓 — 交錯的白色水平飾帶與墨綠磁磚立面"
-                                     class="gta-shot-img gta-parallax-img w-full h-[112%] -top-[6%] relative object-cover object-center">
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none"></div>
-
-                                <div class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-white/85 backdrop-blur-md text-apple-ink flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                                    </svg>
-                                </div>
-
-                                <figcaption class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7 text-white">
-                                    <p class="font-display text-xs font-semibold tracking-widest text-apple-mint mb-1">
-                                        02 / 04 &bull; 教學大樓立面
-                                    </p>
-                                    <h3 class="font-display text-xl sm:text-2xl font-bold tracking-tight mb-1">
-                                        進英樓與昭陽樓
-                                    </h3>
-                                    <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
-                                        交錯的白色水平飾帶與墨綠磁磚立面，精準還原雙棟教學大樓的建築語彙。
-                                    </p>
-                                </figcaption>
-                            </div>
-                        </figure>
-
-                        <!-- Right 5-Col Staggered Card (03 / 04) -->
-                        <figure onclick="openScreenshotLightbox(2)"
-                                role="button"
-                                tabindex="0"
-                                onkeydown="if(event.key==='Enter'||event.key===' ')openScreenshotLightbox(2)"
-                                class="md:col-span-5 md:mt-16 gta-shot-card group relative overflow-hidden bg-apple-gray cursor-pointer shot-reveal">
-                            <div class="relative aspect-[4/3] w-full overflow-hidden">
-                                <img src="images/3.png"
-                                     onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='images/3.jpg';}else{this.onerror=null;this.src='https://placehold.co/1000x750/F5F5F7/1D1D1F?text=03+%E8%BD%89%E8%A7%92%E8%A1%97%E5%BB%93%E8%88%87%E6%9E%97%E8%94%AD';}"
-                                     alt="轉角街廓與林蔭 — 從斑馬線望向校舍轉角"
-                                     class="gta-shot-img gta-parallax-img w-full h-[112%] -top-[6%] relative object-cover object-center">
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none"></div>
-
-                                <div class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-white/85 backdrop-blur-md text-apple-ink flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                                    </svg>
-                                </div>
-
-                                <figcaption class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7 text-white">
-                                    <p class="font-display text-xs font-semibold tracking-widest text-apple-mint mb-1">
-                                        03 / 04 &bull; 校園周邊街景
-                                    </p>
-                                    <h3 class="font-display text-xl sm:text-2xl font-bold tracking-tight mb-1">
-                                        轉角街廓與林蔭
-                                    </h3>
-                                    <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
-                                        從斑馬線望向校舍轉角，白牆綠磚與茂密行道樹勾勒出熟悉的上下學風景。
-                                    </p>
-                                </figcaption>
-                            </div>
-                        </figure>
-
-                    </div>
-
-                    <!-- Row 3: Wide Architectural Overview Card (04 / 04) -->
-                    <figure onclick="openScreenshotLightbox(3)"
-                            role="button"
-                            tabindex="0"
-                            onkeydown="if(event.key==='Enter'||event.key===' ')openScreenshotLightbox(3)"
-                            class="md:w-[88%] md:mx-auto gta-shot-card group relative overflow-hidden bg-apple-gray cursor-pointer shot-reveal">
-                        <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden">
-                            <img src="images/4.png"
-                                 onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='images/4.jpg';}else{this.onerror=null;this.src='https://placehold.co/1600x900/F5F5F7/1D1D1F?text=04+%E6%93%8D%E5%A0%B4%E8%88%87%E4%B8%AD%E5%BA%AD%E5%85%A8%E6%99%AF';}"
-                                 alt="操場與中庭全景 — 俯瞰紅色跑道與藍黃配色雙籃球場"
-                                 class="gta-shot-img gta-parallax-img w-full h-[112%] -top-[6%] relative object-cover object-center">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none"></div>
-
-                            <div class="absolute top-4 right-4 sm:top-6 sm:right-6 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md text-apple-ink text-xs font-medium inline-flex items-center gap-1.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                                </svg>
-                                <span>全螢幕檢視</span>
-                            </div>
-
-                            <figcaption class="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8 text-white">
-                                <p class="font-display text-xs font-semibold tracking-widest text-apple-mint mb-1.5">
-                                    04 / 04 &bull; 校園運動場域
-                                </p>
-                                <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-1.5">
-                                    操場與中庭全景
-                                </h3>
-                                <p class="text-xs sm:text-base text-white/85 max-w-2xl leading-relaxed">
-                                    俯瞰紅色跑道與藍黃配色雙籃球場，四面教學大樓環抱的校園核心。
-                                </p>
-                            </figcaption>
-                        </div>
-                    </figure>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             5. APPLE PRO 12-COLUMN BENTO GRID ("重點一覽" ON #FFFFFF)
-             ================================================================= -->
-        <section id="highlights" class="bg-apple-gray py-24 sm:py-36 px-5 sm:px-8">
-            <div class="max-w-[1120px] mx-auto">
-                <div class="mb-12 sm:mb-16 bento-reveal">
-                    <p class="text-xs sm:text-sm font-semibold tracking-wide text-apple-emerald mb-2">
-                        HIGHLIGHTS
-                    </p>
-                    <h2 class="font-display section-headline text-apple-ink">
-                        重點一覽。
-                    </h2>
-                </div>
-
-                <!-- 12-Column Asymmetric Grid (gap: 24px) -->
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-
-                    <!-- Card 1 (8 cols, #FFFFFF): 《YPIMC LIVE》氛圍概念展示 -->
-                    <div onclick="openTheaterModal('GZqicEcCrY0')"
-                         role="button"
-                         tabindex="0"
-                         onkeydown="if(event.key==='Enter'||event.key===' ')openTheaterModal('GZqicEcCrY0')"
-                         class="md:col-span-8 apple-bento-card bg-apple-white p-7 sm:p-10 flex flex-col justify-between cursor-pointer group bento-reveal">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-                            <div>
-                                <p class="text-xs font-semibold tracking-wide text-apple-emerald mb-1">
-                                    CONCEPT TRAILER
-                                </p>
-                                <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-apple-ink">
-                                    《YPIMC LIVE》氛圍概念展示
-                                </h3>
-                            </div>
-                            <span class="text-sm font-medium text-apple-blue inline-flex items-center gap-1 shrink-0">
-                                <span>立即觀看</span>
-                                <span aria-hidden="true">&rsaquo;</span>
-                            </span>
-                        </div>
-
-                        <div class="relative aspect-video rounded-[20px] overflow-hidden bg-apple-gray">
-                            <img src="https://img.youtube.com/vi/GZqicEcCrY0/maxresdefault.jpg"
-                                 onerror="this.onerror=null;this.src='https://img.youtube.com/vi/GZqicEcCrY0/hqdefault.jpg';"
-                                 alt="《YPIMC LIVE》氛圍概念展示封面"
-                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
-                            <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
-                                <div class="frosted-play-badge w-14 h-14 rounded-full flex items-center justify-center text-apple-ink shadow-md">
-                                    <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M8 5v14l11-7z"/>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2 (4 cols, Obsidian Dark Accent): 2027/06 伺服器開放倒數計時器 -->
-                    <div class="md:col-span-4 apple-bento-card bg-apple-ink text-white p-7 sm:p-10 flex flex-col justify-between bento-reveal">
-                        <div>
-                            <p class="text-xs font-semibold tracking-wide text-apple-mint mb-2">
-                                2027 / 06 &bull; COMING SOON
-                            </p>
-                            <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-                                距離開服倒數
-                            </h3>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3 my-7">
-                            <div class="rounded-[20px] bg-white/[0.08] p-4">
-                                <div id="cd-days" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">---</div>
-                                <div class="text-xs text-white/60 mt-1">天</div>
-                            </div>
-                            <div class="rounded-[20px] bg-white/[0.08] p-4">
-                                <div id="cd-hours" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">--</div>
-                                <div class="text-xs text-white/60 mt-1">時</div>
-                            </div>
-                            <div class="rounded-[20px] bg-white/[0.08] p-4">
-                                <div id="cd-mins" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">--</div>
-                                <div class="text-xs text-white/60 mt-1">分</div>
-                            </div>
-                            <div class="rounded-[20px] bg-white/[0.08] p-4">
-                                <div id="cd-secs" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-apple-mint tabular-nums">--</div>
-                                <div class="text-xs text-white/60 mt-1">秒</div>
-                            </div>
-                        </div>
-
-                        <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
-                            預計支援 Minecraft Java 版，於 2027 年 6 月正式開放。
-                        </p>
-                    </div>
-
-                    <!-- Card 3 (4 cols, #FFFFFF): 200,000+ 精準堆疊方塊數 -->
-                    <div class="md:col-span-4 apple-bento-card bg-apple-white p-7 sm:p-10 flex flex-col justify-between bento-reveal">
-                        <p class="text-xs font-semibold tracking-wide text-apple-secondary">
-                            工程規模
-                        </p>
-                        <div class="my-7">
-                            <div class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-apple-ink tabular-nums">
-                                <span class="bento-counter" data-target="200000">0</span>+
-                            </div>
-                        </div>
-                        <p class="text-sm sm:text-base text-apple-secondary leading-relaxed">
-                            精準堆疊方塊數，每一處細節皆歷經實地考據。
-                        </p>
-                    </div>
-
-                    <!-- Card 4 (4 cols, #FFFFFF): 1:1 真實校園比例還原，主體建築 100% 竣工 -->
-                    <div class="md:col-span-4 apple-bento-card bg-apple-white p-7 sm:p-10 flex flex-col justify-between bento-reveal">
-                        <p class="text-xs font-semibold tracking-wide text-apple-secondary">
-                            建築精度
-                        </p>
-                        <div class="my-7 flex items-baseline gap-3">
-                            <span class="font-display text-5xl sm:text-6xl font-extrabold tracking-tight text-apple-ink">
-                                1:1
-                            </span>
-                            <span class="text-sm font-semibold text-apple-emerald">
-                                100% 竣工
-                            </span>
-                        </div>
-                        <p class="text-sm sm:text-base text-apple-secondary leading-relaxed">
-                            真實校園比例還原，主體建築全面完工。
-                        </p>
-                    </div>
-
-                    <!-- Card 5 (4 cols, #FFFFFF): 節慶限時裝飾 -->
-                    <div class="md:col-span-4 apple-bento-card bg-apple-white p-7 sm:p-10 flex flex-col justify-between bento-reveal">
-                        <p class="text-xs font-semibold tracking-wide text-apple-secondary">
-                            持續更新
-                        </p>
-                        <div class="my-7">
-                            <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-apple-ink">
-                                節慶限時裝飾
-                            </h3>
-                        </div>
-                        <p class="text-sm sm:text-base text-apple-secondary leading-relaxed">
-                            校慶、聖誕晚會等特別活動期間持續更新校園佈景。
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             6. SCROLL-DRAWN VERTICAL ROADMAP ("開發歷程" ON #FFFFFF)
-             ================================================================= -->
-        <section id="milestones" class="bg-apple-white py-24 sm:py-36 px-5 sm:px-8 border-t border-black/[0.04]">
-            <div class="max-w-[960px] mx-auto">
-                <div class="mb-14 sm:mb-20 roadmap-header-reveal">
-                    <p class="text-xs sm:text-sm font-semibold tracking-wide text-apple-emerald mb-2">
-                        ROADMAP
-                    </p>
-                    <h2 class="font-display section-headline text-apple-ink">
-                        開發歷程。
-                    </h2>
-                </div>
-
-                <!-- Scroll-Drawn Progress Spine Container -->
-                <div id="roadmap-track-container" class="relative pl-8 sm:pl-12">
-                    <!-- Static Muted Background Line -->
-                    <div class="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] bg-black/[0.08]" aria-hidden="true"></div>
-                    <!-- Active Emerald Line Drawn via ScrollTrigger -->
-                    <div id="roadmap-progress-line"
-                         class="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] bg-apple-emerald origin-top scale-y-0 will-change-transform"
-                         aria-hidden="true">
-                    </div>
-
-                    <div class="space-y-12 sm:space-y-16">
-
-                        <!-- Node 1: 2025 / 09 / 26 -->
-                        <div class="roadmap-item relative">
-                            <span class="roadmap-dot absolute -left-8 sm:-left-12 top-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-apple-muted flex items-center justify-center transition-colors duration-300">
-                                <span class="roadmap-dot-core w-2.5 h-2.5 rounded-full bg-apple-muted transition-colors duration-300"></span>
-                            </span>
-                            <p class="font-display text-sm sm:text-base font-semibold text-apple-secondary tabular-nums mb-1">
-                                2025 / 09 / 26
-                            </p>
-                            <h3 class="font-display text-xl sm:text-2xl font-bold text-apple-ink">
-                                YPIMC 計畫立案
-                            </h3>
-                        </div>
-
-                        <!-- Node 2: 2025 / 12 / 06 -->
-                        <div class="roadmap-item relative">
-                            <span class="roadmap-dot absolute -left-8 sm:-left-12 top-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-apple-muted flex items-center justify-center transition-colors duration-300">
-                                <span class="roadmap-dot-core w-2.5 h-2.5 rounded-full bg-apple-muted transition-colors duration-300"></span>
-                            </span>
-                            <p class="font-display text-sm sm:text-base font-semibold text-apple-secondary tabular-nums mb-1">
-                                2025 / 12 / 06
-                            </p>
-                            <h3 class="font-display text-xl sm:text-2xl font-bold text-apple-ink">
-                                首次公開計畫內容
-                            </h3>
-                        </div>
-
-                        <!-- Node 3: 2026 / 03 / 15 -->
-                        <div class="roadmap-item relative">
-                            <span class="roadmap-dot absolute -left-8 sm:-left-12 top-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-apple-muted flex items-center justify-center transition-colors duration-300">
-                                <span class="roadmap-dot-core w-2.5 h-2.5 rounded-full bg-apple-muted transition-colors duration-300"></span>
-                            </span>
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
-                                    <p class="font-display text-sm sm:text-base font-semibold text-apple-secondary tabular-nums mb-1">
-                                        2026 / 03 / 15
-                                    </p>
-                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-apple-ink">
-                                        發佈《延平建造之路》紀錄片
-                                    </h3>
-                                </div>
-                                <button type="button"
-                                        onclick="openTheaterModal('FOpiZEy4mGs')"
-                                        class="min-h-[44px] px-4 py-2 rounded-full bg-apple-gray hover:bg-black/[0.07] text-apple-ink text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0 transition-colors">
-                                    <svg class="w-3.5 h-3.5 text-apple-blue fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                                    <span>觀看紀錄片</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Node 4: 2026 / 11 / 07 -->
-                        <div class="roadmap-item relative">
-                            <span class="roadmap-dot absolute -left-8 sm:-left-12 top-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-apple-muted flex items-center justify-center transition-colors duration-300">
-                                <span class="roadmap-dot-core w-2.5 h-2.5 rounded-full bg-apple-muted transition-colors duration-300"></span>
-                            </span>
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
-                                    <p class="font-display text-sm sm:text-base font-semibold text-apple-secondary tabular-nums mb-1">
-                                        2026 / 11 / 07
-                                    </p>
-                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-apple-ink">
-                                        發布《YPIMC LIVE》氛圍概念展示影片
-                                    </h3>
-                                </div>
-                                <button type="button"
-                                        onclick="openTheaterModal('GZqicEcCrY0')"
-                                        class="min-h-[44px] px-4 py-2 rounded-full bg-apple-blue hover:bg-apple-blue-hover text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0 transition-colors">
-                                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                                    <span>觀看概念片</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Node 5: 2027 / 06 (Highlighted Upcoming Milestone) -->
-                        <div class="roadmap-item relative">
-                            <span class="roadmap-dot absolute -left-8 sm:-left-12 top-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-apple-emerald/15 border-2 border-apple-emerald flex items-center justify-center">
-                                <span class="roadmap-dot-core w-2.5 h-2.5 rounded-full bg-apple-emerald animate-pulse"></span>
-                            </span>
-                            <div class="p-6 sm:p-7 rounded-[24px] bg-apple-gray border border-apple-emerald/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
-                                    <p class="font-display text-sm sm:text-base font-bold text-apple-emerald tabular-nums mb-1">
-                                        2027 / 06
-                                    </p>
-                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-apple-ink">
-                                        《YPIMC LIVE》伺服器即將到來
-                                    </h3>
-                                </div>
-                                <span class="px-3.5 py-1.5 rounded-full bg-apple-emerald text-white text-xs font-semibold tracking-wide self-start sm:self-auto shrink-0">
-                                    即將開放
+                <!-- 3-Column Recent Posts Grid -->
+                <div class="posts-grid-3">
+                    <!-- Card 1 -->
+                    <article class="post-card" onclick="openTheaterModal('FOpiZEy4mGs')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openTheaterModal('FOpiZEy4mGs')">
+                        <div class="post-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/FOpiZEy4mGs/hqdefault.jpg"
+                                 onerror="this.onerror=null;this.src='images/2.png';"
+                                 alt="《延平建造之路》紀錄片封面"
+                                 class="post-thumb-img yt-hq-crop">
+                            <div class="play-pill-overlay">
+                                <span class="play-circle" style="width:50px;height:50px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
                                 </span>
                             </div>
                         </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag amber">官方紀錄片</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2026 / 03 / 15</span>
+                        </div>
+                        <h3>《延平建造之路》官方建造紀錄片</h3>
+                        <p>揭開二十多萬顆方塊從實地丈量、比例尺換算到雙棟教學大樓封頂的幕後建造歷程。</p>
+                    </article>
 
+                    <!-- Card 2 -->
+                    <article class="post-card" onclick="window.location.href='guides.html?topic=craftsmanship'" role="link" tabindex="0" onkeydown="if(event.key==='Enter')window.location.href='guides.html?topic=craftsmanship'">
+                        <div class="post-thumb-wrap">
+                            <img src="images/2.png" alt="進英樓與昭陽樓 1:1 建築完工" class="post-thumb-img">
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag emerald">建築工藝</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">200,000+ 方塊</span>
+                        </div>
+                        <h3>1:1 主體校舍 100% 全面竣工</h3>
+                        <p>從校門口經典金字校徽、墨綠與純白交錯立面到教室課桌椅，每一處細節皆歷經實地考據。</p>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="post-card" onclick="openNewsArticle('seasonal2026')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openNewsArticle('seasonal2026')">
+                        <div class="post-thumb-wrap">
+                            <img src="images/4.png" alt="操場與中庭全景 — 四季校園企劃" class="post-thumb-img">
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag blue">持續更新</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">四季校園企劃</span>
+                        </div>
+                        <h3>四季校園：校慶與聖誕晚會限時裝飾</h3>
+                        <p>建築落成只是起點。團隊將隨校慶、聖誕晚會等校園節日持續推出限時主題佈景與隱藏彩蛋。</p>
+                    </article>
+                </div>
+
+                <div class="section-cta-center">
+                    <a href="news.html" class="btn-amber" id="home-view-all-news-btn">瀏覽所有開發日誌</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. LIVE LAUNCH COUNTDOWN BANNER
+             ================================================================= -->
+        <section style="padding: 1rem 0 3.5rem;">
+            <div class="container">
+                <div class="countdown-banner">
+                    <div class="countdown-copy">
+                        <div class="eyebrow">2027 / 06 • YPIMC LIVE SERVER</div>
+                        <h2>距離《YPIMC LIVE》正式開服倒數</h2>
+                        <p>預計支援 Minecraft Java 版 • 邀請在校生、校友與所有建築玩家連線相聚。</p>
+                    </div>
+                    <div class="countdown-boxes" aria-label="開服倒數計時">
+                        <div class="cd-box">
+                            <div id="cd-days" class="cd-num">---</div>
+                            <div class="cd-label">天</div>
+                        </div>
+                        <div class="cd-box">
+                            <div id="cd-hours" class="cd-num">--</div>
+                            <div class="cd-label">時</div>
+                        </div>
+                        <div class="cd-box">
+                            <div id="cd-mins" class="cd-num">--</div>
+                            <div class="cd-label">分</div>
+                        </div>
+                        <div class="cd-box">
+                            <div id="cd-secs" class="cd-num accent">--</div>
+                            <div class="cd-label">秒</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- =================================================================
-             7. CLEAN APPLE ACCORDION FAQ ("常見問題" ON #F5F5F7)
+             5. COMMUNITY / SOCIAL BLOCK (Origin Realms "Let's Be Social!" Style)
              ================================================================= -->
-        <section id="faq" class="bg-apple-gray py-24 sm:py-36 px-5 sm:px-8">
-            <div class="max-w-[960px] mx-auto">
-                <div class="mb-12 sm:mb-16 faq-reveal">
-                    <p class="text-xs sm:text-sm font-semibold tracking-wide text-apple-emerald mb-2">
-                        FAQ
-                    </p>
-                    <h2 class="font-display section-headline text-apple-ink">
-                        常見問題。
-                    </h2>
-                </div>
-
-                <div class="space-y-3.5 sm:space-y-4">
-
-                    <!-- Q1 -->
-                    <div class="faq-item is-open faq-reveal rounded-[24px] bg-apple-white border border-black/[0.06] px-6 sm:px-8 py-5 sm:py-6">
-                        <button type="button" class="faq-trigger w-full min-h-[44px] text-left flex items-center justify-between gap-6" aria-expanded="true">
-                            <span class="font-display text-lg sm:text-xl font-bold text-apple-ink">
-                                YPIMC LIVE 什麼時候開放？誰可以進來玩？
-                            </span>
-                            <span class="faq-icon w-8 h-8 rounded-full bg-apple-gray flex items-center justify-center text-xl font-light text-apple-ink shrink-0 leading-none select-none" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-panel">
-                            <div class="faq-panel-inner">
-                                <p class="pt-4 text-base sm:text-[17px] text-apple-secondary leading-relaxed">
-                                    預計於 2027 年 6 月左右正式對外開放！無論你是延平在校生、準新生、畢業校友，或是一般對 Minecraft 建築有興趣的玩家，都歡迎屆時一起連線進入。
-                                </p>
-                            </div>
-                        </div>
+        <section class="section-block">
+            <div class="container">
+                <div class="community-split">
+                    <!-- Custom Isometric Voxel Campus Mascot Drone SVG -->
+                    <div class="mascot-stage" aria-hidden="true">
+                        <svg class="mascot-float" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Ground Soft Shadow -->
+                            <ellipse cx="110" cy="196" rx="54" ry="12" fill="#18181b"/>
+                            <!-- Top Propeller / Antenna -->
+                            <rect x="105" y="26" width="10" height="22" rx="2" fill="#eab308"/>
+                            <rect x="82" y="22" width="56" height="8" rx="4" fill="#fde047"/>
+                            <!-- Isometric Cube Top Face -->
+                            <polygon points="110,44 174,78 110,112 46,78" fill="#34d399"/>
+                            <!-- Isometric Cube Left Face -->
+                            <polygon points="46,78 110,112 110,176 46,142" fill="#10b981"/>
+                            <!-- Isometric Cube Right Face -->
+                            <polygon points="174,78 110,112 110,176 174,142" fill="#047857"/>
+                            <!-- White Architectural Band (Yanping Building Motif) -->
+                            <polygon points="46,96 110,130 110,142 46,108" fill="#f4f4f5"/>
+                            <polygon points="174,96 110,130 110,142 174,108" fill="#d4d4d8"/>
+                            <!-- Glowing Voxel Visor / Eyes on Left Face -->
+                            <polygon points="60,112 96,131 96,153 60,134" fill="#09090b"/>
+                            <polygon points="66,120 75,125 75,135 66,130" fill="#38bdf8"/>
+                            <polygon points="81,128 90,133 90,143 81,138" fill="#38bdf8"/>
+                            <!-- Gold Badge Detail on Right Face -->
+                            <polygon points="132,126 156,113 156,135 132,148" fill="#eab308"/>
+                            <!-- Floating Mini Voxel Wing Cubes -->
+                            <polygon points="26,96 40,104 26,112 12,104" fill="#fde047"/>
+                            <polygon points="12,104 26,112 26,126 12,118" fill="#eab308"/>
+                            <polygon points="40,104 26,112 26,126 40,118" fill="#ca8a04"/>
+                            <polygon points="194,88 208,96 194,104 180,96" fill="#fde047"/>
+                            <polygon points="180,96 194,104 194,118 180,110" fill="#eab308"/>
+                            <polygon points="208,96 194,104 194,118 208,110" fill="#ca8a04"/>
+                        </svg>
                     </div>
 
-                    <!-- Q2 -->
-                    <div class="faq-item faq-reveal rounded-[24px] bg-apple-white border border-black/[0.06] px-6 sm:px-8 py-5 sm:py-6">
-                        <button type="button" class="faq-trigger w-full min-h-[44px] text-left flex items-center justify-between gap-6" aria-expanded="false">
-                            <span class="font-display text-lg sm:text-xl font-bold text-apple-ink">
-                                需要什麼版本的 Minecraft 才能連線？
-                            </span>
-                            <span class="faq-icon w-8 h-8 rounded-full bg-apple-gray flex items-center justify-center text-xl font-light text-apple-ink shrink-0 leading-none select-none" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-panel">
-                            <div class="faq-panel-inner">
-                                <p class="pt-4 text-base sm:text-[17px] text-apple-secondary leading-relaxed">
-                                    目前預計支援 Minecraft Java 版。詳細版本號與連線 IP 將於 2027 年開服前夕透過官方社群正式公布。
-                                </p>
-                            </div>
+                    <div class="community-copy">
+                        <h2>追蹤官方社群！</h2>
+                        <p>
+                            想第一時間收到《YPIMC LIVE》2027 開服連線 IP、校園節慶彩蛋預告與最新建築幕後花絮嗎？立即追蹤官方 Instagram 與 YouTube 頻道，與所有延平人一起倒數迎接開服！
+                        </p>
+                        <div class="community-btn-group">
+                            <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="btn-ig" id="community-ig-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                                <span>追蹤 @YPIMC.OFFICIAL</span>
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="btn-yt" id="community-yt-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                                <span>前往官方 YOUTUBE</span>
+                            </a>
                         </div>
                     </div>
-
-                    <!-- Q3 -->
-                    <div class="faq-item faq-reveal rounded-[24px] bg-apple-white border border-black/[0.06] px-6 sm:px-8 py-5 sm:py-6">
-                        <button type="button" class="faq-trigger w-full min-h-[44px] text-left flex items-center justify-between gap-6" aria-expanded="false">
-                            <span class="font-display text-lg sm:text-xl font-bold text-apple-ink">
-                                校舍建築已經完工了，目前團隊還在更新什麼內容？
-                            </span>
-                            <span class="faq-icon w-8 h-8 rounded-full bg-apple-gray flex items-center justify-center text-xl font-light text-apple-ink shrink-0 leading-none select-none" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-panel">
-                            <div class="faq-panel-inner">
-                                <p class="pt-4 text-base sm:text-[17px] text-apple-secondary leading-relaxed">
-                                    1:1 校園主體結構已全面竣工，目前團隊會針對部分節日及活動（像是校慶、聖誕晚會等）進行限時裝飾與細節打磨。
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Q4 -->
-                    <div class="faq-item faq-reveal rounded-[24px] bg-apple-white border border-black/[0.06] px-6 sm:px-8 py-5 sm:py-6">
-                        <button type="button" class="faq-trigger w-full min-h-[44px] text-left flex items-center justify-between gap-6" aria-expanded="false">
-                            <span class="font-display text-lg sm:text-xl font-bold text-apple-ink">
-                                進到伺服器後可以自由破壞或蓋方塊嗎？
-                            </span>
-                            <span class="faq-icon w-8 h-8 rounded-full bg-apple-gray flex items-center justify-center text-xl font-light text-apple-ink shrink-0 leading-none select-none" aria-hidden="true">+</span>
-                        </button>
-                        <div class="faq-panel">
-                            <div class="faq-panel-inner">
-                                <p class="pt-4 text-base sm:text-[17px] text-apple-secondary leading-relaxed">
-                                    我們還在構思最適合的互動與遊玩機制，希望能在完整保留校園建築的同時，帶給大家最有趣的體驗，敬請期待後續公告！
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
-
     </main>
 
     <!-- =====================================================================
-         8. MINIMAL APPLE FOOTER (#FFFFFF)
+         6. CORAL-ORANGE NEO-BRUTALIST FOOTER BANNER (Origin Realms Signature)
          ===================================================================== -->
-    <footer class="bg-apple-white border-t border-black/10 py-12 sm:py-16 px-5 sm:px-8 text-xs text-apple-secondary">
-        <div class="max-w-[1120px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
-                <span class="font-display text-base font-bold tracking-tight text-apple-ink">YPIMC</span>
-                <div class="space-y-1">
-                    <p class="font-semibold text-apple-ink">&copy; 2026 YPIMC Project Team</p>
-                    <p>延平中學虛擬校園計畫 &bull; 1:1 Minecraft Digital Campus</p>
-                </div>
-            </div>
+    <footer class="site-footer-wrap">
+        <div class="container">
+            <div class="or-footer-card">
+                <div class="footer-left">
+                    <div class="footer-brand-row">
+                        <div class="footer-emblem" aria-hidden="true">YP</div>
+                        <div>
+                            <div class="footer-brand-title">YPIMC LIVE</div>
+                            <div class="footer-brand-sub">延平中學虛擬校園計畫 • 1:1 Minecraft Digital Campus</div>
+                        </div>
+                    </div>
 
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium text-apple-ink/80">
-                <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center hover:text-apple-blue transition-colors">
-                    YouTube (概念展示)
-                </a>
-                <a href="https://www.youtube.com/watch?v=FOpiZEy4mGs" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center hover:text-apple-blue transition-colors">
-                    YouTube (建造紀錄片)
-                </a>
-                <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center hover:text-apple-blue transition-colors">
-                    Instagram (@ypimc.official)
-                </a>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                        <button type="button" class="brutal-btn" onclick="copyServerAddress()">
+                            <span>PLAY.YPIMC.NET • 2027.06 開放</span>
+                        </button>
+                        <button type="button" class="brutal-btn" onclick="openTheaterModal('GZqicEcCrY0')">
+                            <span>▶ 觀看概念預告</span>
+                        </button>
+                    </div>
+
+                    <p class="footer-attribution">© 2026 YPIMC Project Team. 非官方學生與校友建築創作計畫。</p>
+                </div>
+
+                <div class="footer-right">
+                    <div class="footer-social-row">
+                        <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="Instagram (@ypimc.official)" title="Instagram (@ypimc.official)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="YouTube 概念展示" title="YouTube 概念展示">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=FOpiZEy4mGs" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="YouTube 建造紀錄片" title="《延平建造之路》紀錄片">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+                        </a>
+                    </div>
+
+                    <nav class="footer-quick-nav" aria-label="頁尾快速導覽">
+                        <a href="index.html">首頁</a>
+                        <a href="news.html">開發日誌</a>
+                        <a href="guides.html">校園指南</a>
+                        <a href="gallery.html">實景影音</a>
+                    </nav>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- =====================================================================
-         9. INTERACTIVE THEATER VIDEO MODAL
-         ===================================================================== -->
-    <div id="theater-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
-        <div id="theater-modal-dialog" class="w-full max-w-4xl rounded-[24px] sm:rounded-[28px] bg-apple-white overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-200">
-            <!-- Modal Header -->
-            <div class="px-5 sm:px-6 py-4 bg-apple-gray border-b border-black/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <p id="modal-video-date" class="text-[11px] font-medium text-apple-secondary">
-                        2026 / 11 / 07
-                    </p>
-                    <h3 id="modal-video-title" class="text-sm sm:text-base font-bold text-apple-ink truncate">
-                        《YPIMC LIVE》氛圍概念展示
-                    </h3>
-                </div>
-                <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-                    <!-- Quick Switcher inside Modal -->
-                    <button type="button"
-                            id="modal-switch-btn"
-                            onclick="toggleModalVideo()"
-                            class="min-h-[38px] px-3.5 rounded-full bg-white hover:bg-black/[0.05] border border-black/10 text-apple-ink text-xs font-medium transition-colors">
-                        切換至紀錄片
-                    </button>
-                    <a id="modal-external-link"
-                       href="https://www.youtube.com/watch?v=GZqicEcCrY0"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="min-h-[38px] px-3.5 rounded-full bg-apple-blue hover:bg-apple-blue-hover text-white text-xs font-medium inline-flex items-center gap-1 transition-colors">
-                        <span>YouTube 開啟</span>
-                        <span aria-hidden="true">&rsaquo;</span>
-                    </a>
-                    <button type="button"
-                            id="modal-close-btn"
-                            aria-label="關閉影片播放器"
-                            class="w-10 h-10 rounded-full bg-black/[0.07] hover:bg-black/[0.14] text-apple-ink flex items-center justify-center text-sm font-semibold transition-colors">
-                        &#10005;
-                    </button>
-                </div>
-            </div>
-
-            <!-- 16:9 Responsive Iframe -->
-            <div class="aspect-video w-full bg-black">
-                <iframe id="theater-video-iframe"
-                        class="w-full h-full"
-                        src=""
-                        title="YPIMC 官方影片播放"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                </iframe>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         10. GTA VI-STYLE FULLSCREEN SCREENSHOT LIGHTBOX MODAL
-         ===================================================================== -->
-    <div id="screenshot-lightbox"
-         class="fixed inset-0 z-[95] hidden flex-col justify-between p-4 sm:p-8 bg-black/90 backdrop-blur-2xl text-white select-none"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="lightbox-title">
-
-        <!-- Top Controls Bar -->
-        <div class="max-w-[1360px] w-full mx-auto flex items-center justify-between gap-4 z-10">
-            <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/10 border border-white/15">
-                <span id="lightbox-counter" class="font-display text-xs sm:text-sm font-bold tracking-wider tabular-nums text-apple-mint">
-                    01 / 04
-                </span>
-                <span class="text-white/30">|</span>
-                <span id="lightbox-tag" class="text-xs text-white/80">建國南路正門</span>
-            </div>
-
-            <button type="button"
-                    id="lightbox-close-btn"
-                    aria-label="關閉全螢幕圖片"
-                    class="w-11 h-11 rounded-full bg-white/12 hover:bg-white/25 border border-white/15 text-white flex items-center justify-center text-base font-semibold transition-colors">
-                &#10005;
-            </button>
-        </div>
-
-        <!-- Center Stage Image + Prev/Next Controls -->
-        <div class="relative flex-1 flex items-center justify-center my-4 min-h-0">
-            <button type="button"
-                    id="lightbox-prev-btn"
-                    aria-label="上一張截圖"
-                    class="absolute left-0 sm:left-4 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/12 hover:bg-white/25 border border-white/15 text-white flex items-center justify-center transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                </svg>
-            </button>
-
-            <div class="max-w-[1220px] max-h-[68vh] w-full flex items-center justify-center px-12 sm:px-16">
-                <img id="lightbox-image"
-                     src=""
-                     alt=""
-                     class="max-h-[68vh] w-auto max-w-full rounded-[20px] sm:rounded-[24px] object-contain shadow-[0_32px_80px_rgba(0,0,0,0.65)] border border-white/10 transition-opacity duration-200">
-            </div>
-
-            <button type="button"
-                    id="lightbox-next-btn"
-                    aria-label="下一張截圖"
-                    class="absolute right-0 sm:right-4 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/12 hover:bg-white/25 border border-white/15 text-white flex items-center justify-center transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                </svg>
-            </button>
-        </div>
-
-        <!-- Bottom Caption & Dot Indicators -->
-        <div class="max-w-[960px] w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 z-10 pb-1">
-            <div>
-                <h3 id="lightbox-title" class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white mb-1">
-                    暮色正門校舍
-                </h3>
-                <p id="lightbox-desc" class="text-xs sm:text-sm text-white/75 leading-relaxed max-w-2xl">
-                    夕陽餘暉灑落建國南路街口，垂直「延平中學」金字校徽與紅綠燈路口完整重現。
-                </p>
-            </div>
-
-            <div class="flex items-center gap-2 shrink-0" role="tablist" aria-label="選擇截圖">
-                <button type="button" onclick="openScreenshotLightbox(0)" class="lightbox-dot h-2 w-7 rounded-full bg-white transition-all" aria-label="第 1 張"></button>
-                <button type="button" onclick="openScreenshotLightbox(1)" class="lightbox-dot h-2 w-2 rounded-full bg-white/35 hover:bg-white/60 transition-all" aria-label="第 2 張"></button>
-                <button type="button" onclick="openScreenshotLightbox(2)" class="lightbox-dot h-2 w-2 rounded-full bg-white/35 hover:bg-white/60 transition-all" aria-label="第 3 張"></button>
-                <button type="button" onclick="openScreenshotLightbox(3)" class="lightbox-dot h-2 w-2 rounded-full bg-white/35 hover:bg-white/60 transition-all" aria-label="第 4 張"></button>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         JAVASCRIPT: MOBILE MENU, HERO STAGE SWITCHER, MODAL, COUNTDOWN & GSAP
-         ===================================================================== -->
-    <script>
-        // 1. Mobile Navigation Drawer
-        const mobileToggle = document.getElementById('mobile-menu-toggle');
-        const mobileDrawer = document.getElementById('mobile-menu-drawer');
-        const iconOpen = document.getElementById('hamburger-open');
-        const iconClose = document.getElementById('hamburger-close');
-
-        function setMobileMenu(open) {
-            mobileDrawer.classList.toggle('is-open', open);
-            mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            iconOpen.classList.toggle('hidden', open);
-            iconClose.classList.toggle('hidden', !open);
-        }
-
-        mobileToggle.addEventListener('click', () => {
-            const isOpen = mobileDrawer.classList.contains('is-open');
-            setMobileMenu(!isOpen);
-        });
-
-        document.querySelectorAll('.mobile-drawer-link').forEach(link => {
-            link.addEventListener('click', () => setMobileMenu(false));
-        });
-
-        // 2. Video Catalog, Hero Stage Switcher & Theater Modal
-        const videoCatalog = {
-            'GZqicEcCrY0': {
-                meta: '2026 / 11 / 07 發布 • 概念預告',
-                title: '《YPIMC LIVE》氛圍概念展示',
-                poster: 'https://img.youtube.com/vi/GZqicEcCrY0/maxresdefault.jpg',
-                fallback: 'https://img.youtube.com/vi/GZqicEcCrY0/hqdefault.jpg',
-                externalUrl: 'https://www.youtube.com/watch?v=GZqicEcCrY0',
-                otherId: 'FOpiZEy4mGs',
-                switchLabel: '切換至建造紀錄片'
-            },
-            'FOpiZEy4mGs': {
-                meta: '2026 / 03 / 15 發布 • 官方紀錄片',
-                title: '《延平建造之路》紀錄片',
-                poster: 'https://img.youtube.com/vi/FOpiZEy4mGs/maxresdefault.jpg',
-                fallback: 'https://img.youtube.com/vi/FOpiZEy4mGs/hqdefault.jpg',
-                externalUrl: 'https://www.youtube.com/watch?v=FOpiZEy4mGs',
-                otherId: 'GZqicEcCrY0',
-                switchLabel: '切換至概念展示'
-            }
-        };
-
-        let activeStageVideoId = 'GZqicEcCrY0';
-        let activeModalVideoId = 'GZqicEcCrY0';
-
-        function switchHeroStageVideo(videoId) {
-            const item = videoCatalog[videoId];
-            if (!item) return;
-            activeStageVideoId = videoId;
-
-            const posterEl = document.getElementById('hero-stage-poster');
-            posterEl.onerror = function() {
-                this.onerror = null;
-                this.src = item.fallback;
-            };
-            posterEl.src = item.poster;
-            posterEl.alt = item.title;
-
-            document.getElementById('hero-stage-meta').textContent = item.meta;
-            document.getElementById('hero-stage-title').textContent = item.title;
-
-            Object.keys(videoCatalog).forEach(id => {
-                const tabBtn = document.getElementById(`stage-tab-${id}`);
-                const isSelected = id === videoId;
-                tabBtn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-                if (isSelected) {
-                    tabBtn.className = 'min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-apple-ink shadow-sm';
-                } else {
-                    tabBtn.className = 'min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium transition-all text-white/85 hover:text-white';
-                }
-            });
-        }
-
-        function openActiveStageVideo() {
-            openTheaterModal(activeStageVideoId);
-        }
-
-        const theaterModal = document.getElementById('theater-modal');
-        const theaterDialog = document.getElementById('theater-modal-dialog');
-        const theaterIframe = document.getElementById('theater-video-iframe');
-
-        function openTheaterModal(videoId) {
-            const info = videoCatalog[videoId] || videoCatalog['GZqicEcCrY0'];
-            activeModalVideoId = videoId;
-
-            document.getElementById('modal-video-date').textContent = info.meta;
-            document.getElementById('modal-video-title').textContent = info.title;
-            document.getElementById('modal-external-link').href = info.externalUrl;
-            document.getElementById('modal-switch-btn').textContent = info.switchLabel;
-            theaterIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-
-            theaterModal.classList.remove('hidden');
-            theaterModal.classList.add('flex');
-            requestAnimationFrame(() => {
-                theaterDialog.classList.remove('scale-95', 'opacity-0');
-                theaterDialog.classList.add('scale-100', 'opacity-100');
-            });
-        }
-
-        function toggleModalVideo() {
-            const current = videoCatalog[activeModalVideoId] || videoCatalog['GZqicEcCrY0'];
-            openTheaterModal(current.otherId);
-        }
-
-        function closeTheaterModal() {
-            theaterDialog.classList.remove('scale-100', 'opacity-100');
-            theaterDialog.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                theaterIframe.src = '';
-                theaterModal.classList.add('hidden');
-                theaterModal.classList.remove('flex');
-            }, 200);
-        }
-
-        document.getElementById('modal-close-btn').addEventListener('click', closeTheaterModal);
-        theaterModal.addEventListener('click', (e) => {
-            if (e.target === theaterModal) closeTheaterModal();
-        });
-
-        // 2.5 GTA VI-Style Screenshot Lightbox Modal
-        const campusScreenshots = [
-            {
-                png: 'images/1.png',
-                jpg: 'images/1.jpg',
-                fallback: 'https://placehold.co/1600x900/1D1D1F/FFFFFF?text=01+%E6%9A%AE%E8%89%B2%E6%AD%A3%E9%96%80%E6%A0%A1%E8%88%8D',
-                tag: '建國南路正門',
-                title: '暮色正門校舍',
-                desc: '夕陽餘暉灑落建國南路街口，垂直「延平中學」金字校徽與紅綠燈路口完整重現。'
-            },
-            {
-                png: 'images/2.png',
-                jpg: 'images/2.jpg',
-                fallback: 'https://placehold.co/1600x1100/1D1D1F/FFFFFF?text=02+%E9%80%B2%E8%8B%B1%E6%A8%93%E8%88%87%E6%98%AD%E9%99%BD%E6%A8%93',
-                tag: '教學大樓立面',
-                title: '進英樓與昭陽樓',
-                desc: '交錯的白色水平飾帶與墨綠磁磚立面，精準還原雙棟教學大樓的建築語彙。'
-            },
-            {
-                png: 'images/3.png',
-                jpg: 'images/3.jpg',
-                fallback: 'https://placehold.co/1400x1050/1D1D1F/FFFFFF?text=03+%E8%BD%89%E8%A7%92%E8%A1%97%E5%BB%93%E8%88%87%E6%9E%97%E8%94%AD',
-                tag: '校園周邊街景',
-                title: '轉角街廓與林蔭',
-                desc: '從斑馬線望向校舍轉角，白牆綠磚與茂密行道樹勾勒出熟悉的上下學風景。'
-            },
-            {
-                png: 'images/4.png',
-                jpg: 'images/4.jpg',
-                fallback: 'https://placehold.co/1600x900/1D1D1F/FFFFFF?text=04+%E6%93%8D%E5%A0%B4%E8%88%87%E4%B8%AD%E5%BA%AD%E5%85%A8%E6%99%AF',
-                tag: '校園運動場域',
-                title: '操場與中庭全景',
-                desc: '俯瞰紅色跑道與藍黃配色雙籃球場，四面教學大樓環抱的校園核心。'
-            }
-        ];
-
-        const screenshotLightbox = document.getElementById('screenshot-lightbox');
-        const lightboxImg = document.getElementById('lightbox-image');
-        let currentShotIdx = 0;
-
-        function openScreenshotLightbox(index) {
-            currentShotIdx = (index + campusScreenshots.length) % campusScreenshots.length;
-            const shot = campusScreenshots[currentShotIdx];
-
-            lightboxImg.style.opacity = '0.35';
-            lightboxImg.dataset.triedJpg = '';
-            lightboxImg.onerror = function() {
-                if (!this.dataset.triedJpg) {
-                    this.dataset.triedJpg = '1';
-                    this.src = shot.jpg;
-                } else {
-                    this.onerror = null;
-                    this.src = shot.fallback;
-                }
-            };
-            lightboxImg.onload = function() {
-                this.style.opacity = '1';
-            };
-            lightboxImg.src = shot.png;
-            lightboxImg.alt = `${shot.title} — ${shot.desc}`;
-
-            document.getElementById('lightbox-counter').textContent = `0${currentShotIdx + 1} / 0${campusScreenshots.length}`;
-            document.getElementById('lightbox-tag').textContent = shot.tag;
-            document.getElementById('lightbox-title').textContent = shot.title;
-            document.getElementById('lightbox-desc').textContent = shot.desc;
-
-            document.querySelectorAll('.lightbox-dot').forEach((dot, idx) => {
-                if (idx === currentShotIdx) {
-                    dot.className = 'lightbox-dot h-2 w-7 rounded-full bg-white transition-all';
-                } else {
-                    dot.className = 'lightbox-dot h-2 w-2 rounded-full bg-white/35 hover:bg-white/60 transition-all';
-                }
-            });
-
-            screenshotLightbox.classList.remove('hidden');
-            screenshotLightbox.classList.add('flex');
-        }
-
-        function closeScreenshotLightbox() {
-            screenshotLightbox.classList.add('hidden');
-            screenshotLightbox.classList.remove('flex');
-        }
-
-        document.getElementById('lightbox-close-btn').addEventListener('click', closeScreenshotLightbox);
-        document.getElementById('lightbox-prev-btn').addEventListener('click', () => openScreenshotLightbox(currentShotIdx - 1));
-        document.getElementById('lightbox-next-btn').addEventListener('click', () => openScreenshotLightbox(currentShotIdx + 1));
-
-        screenshotLightbox.addEventListener('click', (e) => {
-            if (e.target === screenshotLightbox) closeScreenshotLightbox();
-        });
-
-        // Mobile Touch Swipe Support inside Lightbox
-        let touchStartX = 0;
-        screenshotLightbox.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-        screenshotLightbox.addEventListener('touchend', (e) => {
-            const deltaX = e.changedTouches[0].screenX - touchStartX;
-            if (Math.abs(deltaX) > 48) {
-                openScreenshotLightbox(deltaX < 0 ? currentShotIdx + 1 : currentShotIdx - 1);
-            }
-        }, { passive: true });
-
-        window.addEventListener('keydown', (e) => {
-            if (!theaterModal.classList.contains('hidden') && e.key === 'Escape') {
-                closeTheaterModal();
-            }
-            if (!screenshotLightbox.classList.contains('hidden')) {
-                if (e.key === 'Escape') closeScreenshotLightbox();
-                if (e.key === 'ArrowLeft') openScreenshotLightbox(currentShotIdx - 1);
-                if (e.key === 'ArrowRight') openScreenshotLightbox(currentShotIdx + 1);
-            }
-        });
-
-        // 3. Live Countdown to June 1, 2027 (Taipei Time UTC+8)
-        const targetTimestamp = new Date('2027-06-01T00:00:00+08:00').getTime();
-        function updateCountdown() {
-            const remaining = Math.max(0, targetTimestamp - Date.now());
-            const days = Math.floor(remaining / 86400000);
-            const hours = Math.floor((remaining / 3600000) % 24);
-            const mins = Math.floor((remaining / 60000) % 60);
-            const secs = Math.floor((remaining / 1000) % 60);
-
-            document.getElementById('cd-days').textContent = String(days);
-            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        // 4. FAQ Accordion
-        document.querySelectorAll('.faq-trigger').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const parent = btn.closest('.faq-item');
-                const isAlreadyOpen = parent.classList.contains('is-open');
-
-                document.querySelectorAll('.faq-item').forEach(item => {
-                    item.classList.remove('is-open');
-                    item.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
-                });
-
-                if (!isAlreadyOpen) {
-                    parent.classList.add('is-open');
-                    btn.setAttribute('aria-expanded', 'true');
-                }
-            });
-        });
-
-        // 5. Bold Full-Page GSAP + ScrollTrigger Choreography
-        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-            gsap.registerPlugin(ScrollTrigger);
-
-            // A. Top Scroll Progress Bar
-            gsap.to('#scroll-progress-bar', {
-                scaleX: 1,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: document.documentElement,
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 0.15
-                }
-            });
-
-            // B. Hero Entrance: Masked Line-by-Line Clip-Path Upward Reveal + Staggered Elements
-            const heroTl = gsap.timeline();
-            heroTl.fromTo('.hero-clip-line',
-                {
-                    yPercent: 105,
-                    clipPath: 'inset(0% 0% 100% 0%)'
-                },
-                {
-                    yPercent: 0,
-                    clipPath: 'inset(0% 0% 0% 0%)',
-                    duration: 1.05,
-                    stagger: 0.14,
-                    ease: 'expo.out'
-                }
-            ).fromTo('.hero-fade',
-                { y: 24, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: 'expo.out' },
-                '-=0.65'
-            );
-
-            // C. Hero Giant Watermark Horizontal Scrub
-            gsap.fromTo('#hero-watermark',
-                { xPercent: 8 },
-                {
-                    xPercent: -26,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: '#hero',
-                        start: 'top top',
-                        end: 'bottom top',
-                        scrub: 0.4
-                    }
-                }
-            );
-
-            // D. Opposing Architectural Marquee Bands
-            gsap.to('#marquee-band-left', {
-                xPercent: -22,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '#manifesto',
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 0.4
-                }
-            });
-
-            gsap.to('#marquee-band-right', {
-                xPercent: 22,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '#manifesto',
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 0.4
-                }
-            });
-
-            // E. Sequential Scroll-Lit Manifesto Lines
-            const manifestoLines = gsap.utils.toArray('.manifesto-line');
-            ScrollTrigger.create({
-                trigger: '#manifesto-lines-wrap',
-                start: 'top 76%',
-                end: 'bottom 42%',
-                scrub: 0.25,
-                onUpdate: (self) => {
-                    const activeCount = Math.ceil(self.progress * manifestoLines.length);
-                    manifestoLines.forEach((line, idx) => {
-                        line.classList.toggle('is-lit', idx < activeCount);
-                    });
-                }
-            });
-
-            // F. GTA VI-Style Screenshot Mosaic Entrance & Inner-Image Vertical Parallax
-            gsap.fromTo('.shot-header-reveal',
-                { y: 28, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.9,
-                    ease: 'expo.out',
-                    scrollTrigger: {
-                        trigger: '#screenshots',
-                        start: 'top 84%',
-                        once: true
-                    }
-                }
-            );
-
-            gsap.utils.toArray('.shot-reveal').forEach((card) => {
-                gsap.fromTo(card,
-                    { y: 42, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.95,
-                        ease: 'expo.out',
-                        scrollTrigger: {
-                            trigger: card,
-                            start: 'top 86%',
-                            once: true
-                        }
-                    }
-                );
-
-                const parallaxImg = card.querySelector('.gta-parallax-img');
-                if (parallaxImg) {
-                    gsap.fromTo(parallaxImg,
-                        { yPercent: -4 },
-                        {
-                            yPercent: 4,
-                            ease: 'none',
-                            scrollTrigger: {
-                                trigger: card,
-                                start: 'top bottom',
-                                end: 'bottom top',
-                                scrub: 0.4
-                            }
-                        }
-                    );
-                }
-            });
-
-            // G. Bento Grid Staggered Entrance & 200,000+ Counter
-            gsap.fromTo('.bento-reveal',
-                { y: 36, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.9,
-                    stagger: 0.09,
-                    ease: 'expo.out',
-                    scrollTrigger: {
-                        trigger: '#highlights',
-                        start: 'top 82%',
-                        once: true
-                    }
-                }
-            );
-
-            gsap.utils.toArray('.bento-counter').forEach(counterEl => {
-                const target = parseInt(counterEl.getAttribute('data-target'), 10);
-                ScrollTrigger.create({
-                    trigger: counterEl,
-                    start: 'top 88%',
-                    once: true,
-                    onEnter: () => {
-                        const obj = { val: 0 };
-                        gsap.to(obj, {
-                            val: target,
-                            duration: 2,
-                            ease: 'expo.out',
-                            onUpdate: () => {
-                                counterEl.textContent = Math.round(obj.val).toLocaleString();
-                            }
-                        });
-                    }
-                });
-            });
-
-            // G. Scroll-Drawn Vertical Roadmap & Node Illumination
-            gsap.fromTo('.roadmap-header-reveal',
-                { y: 26, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.85,
-                    ease: 'expo.out',
-                    scrollTrigger: {
-                        trigger: '#milestones',
-                        start: 'top 85%',
-                        once: true
-                    }
-                }
-            );
-
-            gsap.to('#roadmap-progress-line', {
-                scaleY: 1,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '#roadmap-track-container',
-                    start: 'top 72%',
-                    end: 'bottom 58%',
-                    scrub: 0.3
-                }
-            });
-
-            gsap.utils.toArray('.roadmap-item').forEach((item, idx) => {
-                const dot = item.querySelector('.roadmap-dot');
-                const core = item.querySelector('.roadmap-dot-core');
-
-                gsap.fromTo(item,
-                    { y: 24, opacity: 0.35 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.7,
-                        ease: 'expo.out',
-                        scrollTrigger: {
-                            trigger: item,
-                            start: 'top 76%',
-                            onEnter: () => {
-                                if (idx < 4 && dot && core) {
-                                    dot.classList.remove('border-apple-muted');
-                                    dot.classList.add('border-apple-emerald');
-                                    core.classList.remove('bg-apple-muted');
-                                    core.classList.add('bg-apple-emerald');
-                                }
-                            },
-                            onLeaveBack: () => {
-                                if (idx < 4 && dot && core) {
-                                    dot.classList.remove('border-apple-emerald');
-                                    dot.classList.add('border-apple-muted');
-                                    core.classList.remove('bg-apple-emerald');
-                                    core.classList.add('bg-apple-muted');
-                                }
-                            }
-                        }
-                    }
-                );
-            });
-
-            // H. FAQ Staggered Reveal
-            gsap.fromTo('.faq-reveal',
-                { y: 24, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.8,
-                    stagger: 0.08,
-                    ease: 'expo.out',
-                    scrollTrigger: {
-                        trigger: '#faq',
-                        start: 'top 84%',
-                        once: true
-                    }
-                }
-            );
-
-            // I. Responsive Desktop vs Mobile Scroll Choreography
-            const mm = gsap.matchMedia();
-
-            // Desktop (>= 768px): Scrubbed Portal Expansion + Hero Depth Blur + Pinned 100vh 3-Act Keynote Stage
-            mm.add('(min-width: 768px)', () => {
-                // Hero Copy scales down & fades with depth blur as user scrolls into the Cinema Stage
-                gsap.to('#hero-copy-block', {
-                    scale: 0.92,
-                    y: -36,
-                    opacity: 0.25,
-                    filter: 'blur(8px)',
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: '#hero',
-                        start: 'top top',
-                        end: 'center top',
-                        scrub: 0.5
-                    }
-                });
-
-                // Cinema Stage expands dramatically from 78% (radius 32px) to 96vw (radius 20px)
-                gsap.fromTo('#hero-cinema-card',
-                    { width: '78%', borderRadius: '32px' },
-                    {
-                        width: '96vw',
-                        borderRadius: '20px',
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: '#hero-cinema-card',
-                            start: 'top 86%',
-                            end: 'center center',
-                            scrub: 0.5
-                        }
-                    }
-                );
-
-                // Pinned 100vh 3-Act Keynote Stage
-                const bgNumber = document.getElementById('act-bg-number');
-                const pillLabel = document.getElementById('act-pill-label');
-                const pillBar = document.getElementById('act-pill-bar');
-
-                function updateActHUD(step, progress) {
-                    bgNumber.textContent = `0${step}`;
-                    pillLabel.textContent = `0${step} / 03`;
-                    const barHeight = Math.max(33.3, Math.min(100, progress * 100));
-                    pillBar.style.height = `${barHeight}%`;
-                }
-
-                const actsTl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: '#three-acts-stage',
-                        start: 'top top',
-                        end: '+=240%',
-                        pin: true,
-                        scrub: 0.6,
-                        onUpdate: (self) => {
-                            const p = self.progress;
-                            const step = p < 0.34 ? 1 : p < 0.68 ? 2 : 3;
-                            updateActHUD(step, p);
-                        }
-                    }
-                });
-
-                // Subtle scale pulse on giant 32vw background counter
-                actsTl.fromTo('#act-bg-number',
-                    { scale: 0.94 },
-                    { scale: 1.06, duration: 2.8, ease: 'none' },
-                    0
-                );
-
-                // Act 01 -> Dramatic scale up + blur out
-                actsTl.to('#act-card-1', {
-                    y: -60,
-                    scale: 1.08,
-                    filter: 'blur(16px)',
-                    opacity: 0,
-                    pointerEvents: 'none',
-                    duration: 0.85,
-                    ease: 'power2.inOut'
-                }, 0.55);
-
-                // Act 02 -> Blur-to-sharp & scale 0.9 -> 1
-                actsTl.fromTo('#act-card-2',
-                    { y: 64, scale: 0.9, filter: 'blur(16px)', opacity: 0, pointerEvents: 'none' },
-                    { y: 0, scale: 1, filter: 'blur(0px)', opacity: 1, pointerEvents: 'auto', duration: 0.85, ease: 'expo.out' },
-                    0.9
-                );
-
-                // Act 02 -> Scale up + blur out
-                actsTl.to('#act-card-2', {
-                    y: -60,
-                    scale: 1.08,
-                    filter: 'blur(16px)',
-                    opacity: 0,
-                    pointerEvents: 'none',
-                    duration: 0.85,
-                    ease: 'power2.inOut'
-                }, 1.85);
-
-                // Act 03 -> Blur-to-sharp & scale 0.9 -> 1
-                actsTl.fromTo('#act-card-3',
-                    { y: 64, scale: 0.9, filter: 'blur(16px)', opacity: 0, pointerEvents: 'none' },
-                    { y: 0, scale: 1, filter: 'blur(0px)', opacity: 1, pointerEvents: 'auto', duration: 0.85, ease: 'expo.out' },
-                    2.2
-                );
-            });
-
-            // Mobile (< 768px): Clean Stacked Reveal Cards without Horizontal Overflow
-            mm.add('(max-width: 767px)', () => {
-                gsap.utils.toArray('.act-card').forEach((card, idx) => {
-                    gsap.fromTo(card,
-                        { y: 30, opacity: 0 },
-                        {
-                            y: 0,
-                            opacity: 1,
-                            duration: 0.8,
-                            ease: 'expo.out',
-                            scrollTrigger: {
-                                trigger: card,
-                                start: 'top 86%',
-                                once: true,
-                                onEnter: () => {
-                                    document.getElementById('act-bg-number').textContent = `0${idx + 1}`;
-                                }
-                            }
-                        }
-                    );
-                });
-            });
-        }
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>

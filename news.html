@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>開發日誌 | YPIMC 延平中學虛擬校園計畫</title>
+    <meta name="description" content="瀏覽 YPIMC 延平中學 1:1 虛擬校園計畫自 2025 年立案、建造紀錄片、概念展示到 2027 年 6 月開服預告的完整開發日誌與時間軸。">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310b981'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='central' font-family='sans-serif' font-weight='900' font-size='28' fill='%23032219'%3EYP%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container nav-bar">
+            <div class="nav-left">
+                <a href="index.html" class="brand-chip" aria-label="YPIMC 首頁">
+                    <span class="brand-cube" aria-hidden="true">YP</span>
+                    <span>YPIMC</span>
+                </a>
+                <nav class="nav-links" aria-label="主導覽列">
+                    <a href="index.html" class="nav-link" id="nav-home">首頁</a>
+                    <a href="news.html" class="nav-link is-active" id="nav-news">開發日誌</a>
+                    <a href="guides.html" class="nav-link" id="nav-guides">校園指南</a>
+                    <a href="gallery.html" class="nav-link" id="nav-gallery">實景影音</a>
+                </nav>
+            </div>
+
+            <div class="nav-right">
+                <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="social-square-btn ig" aria-label="YPIMC 官方 Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="social-square-btn yt" aria-label="YPIMC 官方 YouTube">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                </a>
+                <button type="button" class="server-ip-btn" onclick="copyServerAddress()">
+                    <span>YPIMC LIVE • 2027.06</span>
+                    <span class="server-ip-count" data-cd-pill>---天</span>
+                </button>
+                <button type="button" class="mobile-toggle-btn" id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer">
+            <nav class="mobile-nav-list" aria-label="行動版導覽">
+                <a href="index.html" class="nav-link"><span>首頁 HOME</span><span>›</span></a>
+                <a href="news.html" class="nav-link is-active"><span>開發日誌 NEWS</span><span>›</span></a>
+                <a href="guides.html" class="nav-link"><span>校園指南 GUIDES</span><span>›</span></a>
+                <a href="gallery.html" class="nav-link"><span>實景影音 GALLERY</span><span>›</span></a>
+            </nav>
+            <div class="mobile-drawer-actions">
+                <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="social-square-btn ig" aria-label="Instagram">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <button type="button" class="server-ip-btn" onclick="copyServerAddress()">
+                    <span>YPIMC LIVE • 2027.06</span>
+                    <span class="server-ip-count" data-cd-pill>---天</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================
+             1. BLOG / DEVLOG HEADER & FILTER PILLS (Origin Realms /blog Style)
+             ================================================================= -->
+        <section class="section-block" style="padding-top: 3.5rem; padding-bottom: 2.5rem;">
+            <div class="container">
+                <div class="section-heading-center" style="margin-bottom: 2rem;">
+                    <h1 class="section-title" style="font-size: clamp(2.1rem, 4.2vw, 3.1rem);">YPIMC 開發日誌</h1>
+                    <p class="section-subtitle">
+                        從 2025 年 9 月計畫立案到 2027 年 6 月盛大開服，完整記錄延平虛擬校園的每一步里程碑。點擊任一日誌可閱讀詳細內容。
+                    </p>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar" role="tablist" aria-label="篩選日誌分類">
+                    <button type="button" class="filter-pill is-active" data-news-filter="all">全部日誌 (6)</button>
+                    <button type="button" class="filter-pill" data-news-filter="launch">開服與企劃</button>
+                    <button type="button" class="filter-pill" data-news-filter="video">官方影音發布</button>
+                    <button type="button" class="filter-pill" data-news-filter="milestone">計畫里程碑</button>
+                </div>
+
+                <!-- 2-Column Origin Realms Blog Post Grid -->
+                <div class="posts-grid-2">
+                    <!-- Post 1: 2027 / 06 Launch Preview -->
+                    <article class="post-card" data-news-cat="launch" onclick="openNewsArticle('launch2027')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openNewsArticle('launch2027')">
+                        <div class="post-thumb-wrap">
+                            <img src="images/4.png" alt="《YPIMC LIVE》2027 年 6 月伺服器開放預告" class="post-thumb-img">
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag emerald">開服預告</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2027 / 06 預定開放</span>
+                        </div>
+                        <h3>《YPIMC LIVE》伺服器即將到來：2027 年 6 月盛大開服</h3>
+                        <p>邀請延平在校生、準新生、畢業校友與所有喜愛 Minecraft 建築的玩家於 Java 版連線相聚，踏入 1:1 重建的熟悉校園。</p>
+                    </article>
+
+                    <!-- Post 2: 2026 / 11 / 07 Concept Trailer -->
+                    <article class="post-card" data-news-cat="video" onclick="openNewsArticle('concept2026')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openNewsArticle('concept2026')">
+                        <div class="post-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/GZqicEcCrY0/maxresdefault.jpg"
+                                 onerror="this.onerror=null;this.src='images/1.png';"
+                                 alt="《YPIMC LIVE》氛圍概念展示影片"
+                                 class="post-thumb-img">
+                            <div class="play-pill-overlay">
+                                <span class="play-circle" style="width:52px;height:52px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag amber">概念預告</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2026 / 11 / 07</span>
+                        </div>
+                        <h3>發布《YPIMC LIVE》氛圍概念展示影片</h3>
+                        <p>以暮色光影實機鏡頭帶領觀眾漫步建國南路街口、教學大樓走廊與中庭球場，展現永恆不朽的校園記憶。</p>
+                    </article>
+
+                    <!-- Post 3: Seasonal Campus Updates -->
+                    <article class="post-card" data-news-cat="launch" onclick="openNewsArticle('seasonal2026')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openNewsArticle('seasonal2026')">
+                        <div class="post-thumb-wrap">
+                            <img src="images/3.png" alt="四季校園與節慶限時裝飾企劃" class="post-thumb-img">
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag blue">持續更新</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2026 / 09 企劃公開</span>
+                        </div>
+                        <h3>四季校園企劃：校慶、聖誕晚會與節慶限時裝飾</h3>
+                        <p>1:1 主體結構竣工後，團隊持續針對校慶園遊會、冬季聖誕晚會等特別節日製作限時主題裝飾與角落彩蛋。</p>
+                    </article>
+
+                    <!-- Post 4: 2026 / 03 / 15 Building Documentary -->
+                    <article class="post-card" data-news-cat="video" onclick="openNewsArticle('doc2026')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openNewsArticle('doc2026')">
+                        <div class="post-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/FOpiZEy4mGs/hqdefault.jpg"
+                                 onerror="this.onerror=null;this.src='images/2.png';"
+                                 alt="《延平建造之路》官方紀錄片"
+                                 class="post-thumb-img yt-hq-crop">
+                            <div class="play-pill-overlay">
+                                <span class="play-circle" style="width:52px;height:52px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag amber">官方紀錄片</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2026 / 03 / 15</span>
+                        </div>
+                        <h3>發佈《延平建造之路》官方建造紀錄片</h3>
+                        <p>完整記錄團隊如何從實地拍照丈量、比例尺換算到二十多萬顆方塊層層堆疊，重現進英樓與昭陽樓建築語彙。</p>
+                    </article>
+
+                    <!-- Post 5: 2025 / 12 / 06 First Public Reveal -->
+                    <article class="post-card" data-news-cat="milestone" onclick="openNewsArticle('reveal2025')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openNewsArticle('reveal2025')">
+                        <div class="post-thumb-wrap">
+                            <img src="images/2.png" alt="首次公開 YPIMC 計畫內容" class="post-thumb-img">
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag coral">計畫里程碑</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2025 / 12 / 06</span>
+                        </div>
+                        <h3>首次對外公開 YPIMC 延平虛擬校園計畫內容</h3>
+                        <p>首度向在校同學與校友社群揭曉 1:1 數位校園願景與初期建造畫面，確立《YPIMC LIVE》多人連線目標。</p>
+                    </article>
+
+                    <!-- Post 6: 2025 / 09 / 26 Project Founded -->
+                    <article class="post-card" data-news-cat="milestone" onclick="openNewsArticle('founded2025')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openNewsArticle('founded2025')">
+                        <div class="post-thumb-wrap">
+                            <img src="images/1.png" alt="YPIMC 計畫正式立案" class="post-thumb-img">
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag emerald">計畫里程碑</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2025 / 09 / 26</span>
+                        </div>
+                        <h3>YPIMC 計畫正式立案啟動</h3>
+                        <p>制定全校平面測繪基準與方塊色票系統，正式展開超過二十萬顆方塊的延平中學 1:1 數位保存工程。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. CHRONOLOGICAL MILESTONE TIMELINE SUMMARY
+             ================================================================= -->
+        <section class="section-block" style="padding-top: 2rem;">
+            <div class="container-narrow">
+                <div class="section-heading-center" style="margin-bottom: 2.25rem;">
+                    <h2 class="section-title">開發歷程一覽</h2>
+                    <p class="section-subtitle">五大關鍵時間節點，見證《YPIMC LIVE》從藍圖走向開服。</p>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:0.9rem;">
+                    <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">2025 / 09 / 26</div>
+                            <div style="font-size:1.12rem;font-weight:800;">YPIMC 計畫正式立案</div>
+                        </div>
+                        <span style="padding:0.3rem 0.7rem;border-radius:6px;background:#18181f;color:#a1a1aa;font-size:0.76rem;font-weight:800;">已完成</span>
+                    </div>
+
+                    <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">2025 / 12 / 06</div>
+                            <div style="font-size:1.12rem;font-weight:800;">首次公開計畫內容</div>
+                        </div>
+                        <span style="padding:0.3rem 0.7rem;border-radius:6px;background:#18181f;color:#a1a1aa;font-size:0.76rem;font-weight:800;">已完成</span>
+                    </div>
+
+                    <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:0.82rem;font-weight:800;color:var(--or-amber);">2026 / 03 / 15</div>
+                            <div style="font-size:1.12rem;font-weight:800;">發佈《延平建造之路》紀錄片</div>
+                        </div>
+                        <button type="button" class="modal-pill-btn" onclick="openTheaterModal('FOpiZEy4mGs')">▶ 觀看紀錄片</button>
+                    </div>
+
+                    <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:0.82rem;font-weight:800;color:var(--or-amber);">2026 / 11 / 07</div>
+                            <div style="font-size:1.12rem;font-weight:800;">發布《YPIMC LIVE》氛圍概念展示影片</div>
+                        </div>
+                        <button type="button" class="modal-pill-btn primary" onclick="openTheaterModal('GZqicEcCrY0')">▶ 觀看概念片</button>
+                    </div>
+
+                    <div style="background:#0f1f1a;border:1px solid rgba(16,185,129,0.35);border-radius:14px;padding:1.35rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:0.84rem;font-weight:900;color:var(--or-emerald);">2027 / 06 • UPCOMING LAUNCH</div>
+                            <div style="font-size:1.18rem;font-weight:900;">《YPIMC LIVE》伺服器正式開放</div>
+                        </div>
+                        <span style="padding:0.38rem 0.85rem;border-radius:7px;background:var(--or-emerald);color:#032219;font-size:0.78rem;font-weight:900;">即將開放</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared Coral-Orange Neo-Brutalist Footer -->
+    <footer class="site-footer-wrap">
+        <div class="container">
+            <div class="or-footer-card">
+                <div class="footer-left">
+                    <div class="footer-brand-row">
+                        <div class="footer-emblem" aria-hidden="true">YP</div>
+                        <div>
+                            <div class="footer-brand-title">YPIMC LIVE</div>
+                            <div class="footer-brand-sub">延平中學虛擬校園計畫 • 1:1 Minecraft Digital Campus</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                        <button type="button" class="brutal-btn" onclick="copyServerAddress()">
+                            <span>PLAY.YPIMC.NET • 2027.06 開放</span>
+                        </button>
+                        <button type="button" class="brutal-btn" onclick="openTheaterModal('GZqicEcCrY0')">
+                            <span>▶ 觀看概念預告</span>
+                        </button>
+                    </div>
+
+                    <p class="footer-attribution">© 2026 YPIMC Project Team. 非官方學生與校友建築創作計畫。</p>
+                </div>
+
+                <div class="footer-right">
+                    <div class="footer-social-row">
+                        <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="Instagram (@ypimc.official)" title="Instagram (@ypimc.official)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="YouTube 概念展示" title="YouTube 概念展示">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=FOpiZEy4mGs" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="YouTube 建造紀錄片" title="《延平建造之路》紀錄片">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+                        </a>
+                    </div>
+
+                    <nav class="footer-quick-nav" aria-label="頁尾快速導覽">
+                        <a href="index.html">首頁</a>
+                        <a href="news.html">開發日誌</a>
+                        <a href="guides.html">校園指南</a>
+                        <a href="gallery.html">實景影音</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

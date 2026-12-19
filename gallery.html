@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>實景與影音 | YPIMC 延平中學虛擬校園計畫</title>
+    <meta name="description" content="觀賞《YPIMC LIVE》氛圍概念展示、《延平建造之路》官方紀錄片，以及 1:1 延平中學 Minecraft 實機光影截圖藝廊。">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310b981'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='central' font-family='sans-serif' font-weight='900' font-size='28' fill='%23032219'%3EYP%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container nav-bar">
+            <div class="nav-left">
+                <a href="index.html" class="brand-chip" aria-label="YPIMC 首頁">
+                    <span class="brand-cube" aria-hidden="true">YP</span>
+                    <span>YPIMC</span>
+                </a>
+                <nav class="nav-links" aria-label="主導覽列">
+                    <a href="index.html" class="nav-link" id="nav-home">首頁</a>
+                    <a href="news.html" class="nav-link" id="nav-news">開發日誌</a>
+                    <a href="guides.html" class="nav-link" id="nav-guides">校園指南</a>
+                    <a href="gallery.html" class="nav-link is-active" id="nav-gallery">實景影音</a>
+                </nav>
+            </div>
+
+            <div class="nav-right">
+                <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="social-square-btn ig" aria-label="YPIMC 官方 Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="social-square-btn yt" aria-label="YPIMC 官方 YouTube">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                </a>
+                <button type="button" class="server-ip-btn" onclick="copyServerAddress()">
+                    <span>YPIMC LIVE • 2027.06</span>
+                    <span class="server-ip-count" data-cd-pill>---天</span>
+                </button>
+                <button type="button" class="mobile-toggle-btn" id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer">
+            <nav class="mobile-nav-list" aria-label="行動版導覽">
+                <a href="index.html" class="nav-link"><span>首頁 HOME</span><span>›</span></a>
+                <a href="news.html" class="nav-link"><span>開發日誌 NEWS</span><span>›</span></a>
+                <a href="guides.html" class="nav-link"><span>校園指南 GUIDES</span><span>›</span></a>
+                <a href="gallery.html" class="nav-link is-active"><span>實景影音 GALLERY</span><span>›</span></a>
+            </nav>
+            <div class="mobile-drawer-actions">
+                <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="social-square-btn ig" aria-label="Instagram">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <button type="button" class="server-ip-btn" onclick="copyServerAddress()">
+                    <span>YPIMC LIVE • 2027.06</span>
+                    <span class="server-ip-count" data-cd-pill>---天</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================
+             1. OFFICIAL VIDEOS THEATER SECTION
+             ================================================================= -->
+        <section class="section-block" style="padding-top: 3.5rem; padding-bottom: 2.5rem;">
+            <div class="container">
+                <div class="section-heading-center">
+                    <h1 class="section-title" style="font-size: clamp(2.1rem, 4.2vw, 3.1rem);">官方影音與校園實景</h1>
+                    <p class="section-subtitle">
+                        透過官方概念展示片、建造紀錄片與實機光影截圖，從每個角度檢視二十多萬顆方塊砌出的延平校園。
+                    </p>
+                </div>
+
+                <!-- 2-Column Featured Official Videos -->
+                <div class="posts-grid-2">
+                    <!-- Video 1: Concept Trailer -->
+                    <article class="post-card" onclick="openTheaterModal('GZqicEcCrY0')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openTheaterModal('GZqicEcCrY0')">
+                        <div class="post-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/GZqicEcCrY0/maxresdefault.jpg"
+                                 onerror="this.onerror=null;this.src='images/1.png';"
+                                 alt="《YPIMC LIVE》氛圍概念展示"
+                                 class="post-thumb-img">
+                            <div class="play-pill-overlay">
+                                <span class="play-circle">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag amber">概念預告</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2026 / 11 / 07 發布</span>
+                        </div>
+                        <h3>《YPIMC LIVE》氛圍概念展示</h3>
+                        <p>以暮色光影視角漫遊建國南路街口、教學大樓走廊與中庭跑道，感受 2027 年開服的校園沉浸感。</p>
+                    </article>
+
+                    <!-- Video 2: Building Documentary -->
+                    <article class="post-card" onclick="openTheaterModal('FOpiZEy4mGs')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openTheaterModal('FOpiZEy4mGs')">
+                        <div class="post-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/FOpiZEy4mGs/hqdefault.jpg"
+                                 onerror="this.onerror=null;this.src='images/2.png';"
+                                 alt="《延平建造之路》紀錄片"
+                                 class="post-thumb-img yt-hq-crop">
+                            <div class="play-pill-overlay">
+                                <span class="play-circle">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="post-meta-line">
+                            <span class="meta-tag emerald">官方紀錄片</span>
+                            <span style="color:#52525b;">•</span>
+                            <span class="meta-date">2026 / 03 / 15 發布</span>
+                        </div>
+                        <h3>《延平建造之路》官方建造紀錄片</h3>
+                        <p>深入團隊實地丈量、方塊比例換算與雙棟教學大樓立面堆疊的完整幕後故事。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. CAMPUS IN-GAME SCREENSHOT MOSAIC (With Fullscreen Lightbox)
+             ================================================================= -->
+        <section class="section-block" id="screenshots" style="padding-top: 2rem;">
+            <div class="container">
+                <div class="section-heading-center">
+                    <h2 class="section-title">校園實景。一磚一瓦。</h2>
+                    <p class="section-subtitle">實機光影截圖。點擊任一畫面可進入全螢幕燈箱檢視建築細節（支援鍵盤左右鍵切換）。</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <!-- Shot 01 (Full 12 Cols) -->
+                    <figure class="gallery-shot span-12" onclick="openScreenshotLightbox(0)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openScreenshotLightbox(0)">
+                        <img src="images/1.png" alt="暮色正門校舍 — 夕陽餘暉灑落建國南路街口">
+                        <figcaption class="gallery-shot-overlay">
+                            <span class="expand-chip">全螢幕檢視 ↗</span>
+                            <div class="gallery-shot-caption">
+                                <div class="shot-loc">01 / 04 • 建國南路正門</div>
+                                <h3>暮色正門校舍</h3>
+                                <p>夕陽餘暉灑落建國南路街口，垂直「延平中學」金字校徽與紅綠燈路口完整重現。</p>
+                            </div>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Shot 02 (7 Cols) -->
+                    <figure class="gallery-shot span-7" onclick="openScreenshotLightbox(1)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openScreenshotLightbox(1)">
+                        <img src="images/2.png" alt="進英樓與昭陽樓 — 交錯的白色水平飾帶與墨綠磁磚立面">
+                        <figcaption class="gallery-shot-overlay">
+                            <span class="expand-chip">放大 ↗</span>
+                            <div class="gallery-shot-caption">
+                                <div class="shot-loc">02 / 04 • 教學大樓立面</div>
+                                <h3>進英樓與昭陽樓</h3>
+                                <p>交錯的白色水平飾帶與墨綠磁磚立面，精準還原雙棟教學大樓的建築語彙。</p>
+                            </div>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Shot 03 (5 Cols) -->
+                    <figure class="gallery-shot span-5" onclick="openScreenshotLightbox(2)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openScreenshotLightbox(2)">
+                        <img src="images/3.png" alt="轉角街廓與林蔭 — 從斑馬線望向校舍轉角">
+                        <figcaption class="gallery-shot-overlay">
+                            <span class="expand-chip">放大 ↗</span>
+                            <div class="gallery-shot-caption">
+                                <div class="shot-loc">03 / 04 • 校園周邊街景</div>
+                                <h3>轉角街廓與林蔭</h3>
+                                <p>從斑馬線望向校舍轉角，白牆綠磚與茂密行道樹勾勒出熟悉的上下學風景。</p>
+                            </div>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Shot 04 (Full 12 Cols) -->
+                    <figure class="gallery-shot span-12" onclick="openScreenshotLightbox(3)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openScreenshotLightbox(3)">
+                        <img src="images/4.png" alt="操場與中庭全景 — 俯瞰紅色跑道與藍黃配色雙籃球場">
+                        <figcaption class="gallery-shot-overlay">
+                            <span class="expand-chip">全螢幕檢視 ↗</span>
+                            <div class="gallery-shot-caption">
+                                <div class="shot-loc">04 / 04 • 校園運動場域</div>
+                                <h3>操場與中庭全景</h3>
+                                <p>俯瞰紅色跑道與藍黃配色雙籃球場，四面教學大樓環抱的校園核心。</p>
+                            </div>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. ENGINEERING STATS & COUNTDOWN SUMMARY
+             ================================================================= -->
+        <section style="padding: 1rem 0 4rem;">
+            <div class="container">
+                <div class="posts-grid-3" style="margin-bottom: 1.75rem;">
+                    <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:18px;padding:1.75rem;">
+                        <div style="font-size:0.78rem;font-weight:800;color:var(--or-amber);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.4rem;">工程規模</div>
+                        <div style="font-size:2.4rem;font-weight:900;line-height:1.1;margin-bottom:0.45rem;">200,000+</div>
+                        <p style="font-size:0.92rem;color:var(--text-muted);">精準堆疊方塊總數，每一處立面與街景皆歷經實地考據。</p>
+                    </div>
+                    <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:18px;padding:1.75rem;">
+                        <div style="font-size:0.78rem;font-weight:800;color:var(--or-emerald);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.4rem;">建築精度</div>
+                        <div style="font-size:2.4rem;font-weight:900;line-height:1.1;margin-bottom:0.45rem;">1:1 <span style="font-size:1rem;color:var(--or-emerald);">100% 竣工</span></div>
+                        <p style="font-size:0.92rem;color:var(--text-muted);">真實校園比例還原，主體校舍結構已全面完工。</p>
+                    </div>
+                    <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:18px;padding:1.75rem;">
+                        <div style="font-size:0.78rem;font-weight:800;color:var(--or-sky);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.4rem;">持續更新</div>
+                        <div style="font-size:1.8rem;font-weight:900;line-height:1.25;margin-bottom:0.55rem;">節慶限時裝飾</div>
+                        <p style="font-size:0.92rem;color:var(--text-muted);">校慶、聖誕晚會等特別活動期間持續推出主題佈景。</p>
+                    </div>
+                </div>
+
+                <div class="countdown-banner">
+                    <div class="countdown-copy">
+                        <div class="eyebrow">2027 / 06 • COMING SOON</div>
+                        <h3>《YPIMC LIVE》開服即時倒數</h3>
+                        <p>預計於 2027 年 6 月在 Minecraft Java 版正式對外開放。</p>
+                    </div>
+                    <div class="countdown-boxes">
+                        <div class="cd-box">
+                            <div id="cd-days" class="cd-num">---</div>
+                            <div class="cd-label">天</div>
+                        </div>
+                        <div class="cd-box">
+                            <div id="cd-hours" class="cd-num">--</div>
+                            <div class="cd-label">時</div>
+                        </div>
+                        <div class="cd-box">
+                            <div id="cd-mins" class="cd-num">--</div>
+                            <div class="cd-label">分</div>
+                        </div>
+                        <div class="cd-box">
+                            <div id="cd-secs" class="cd-num accent">--</div>
+                            <div class="cd-label">秒</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared Coral-Orange Neo-Brutalist Footer -->
+    <footer class="site-footer-wrap">
+        <div class="container">
+            <div class="or-footer-card">
+                <div class="footer-left">
+                    <div class="footer-brand-row">
+                        <div class="footer-emblem" aria-hidden="true">YP</div>
+                        <div>
+                            <div class="footer-brand-title">YPIMC LIVE</div>
+                            <div class="footer-brand-sub">延平中學虛擬校園計畫 • 1:1 Minecraft Digital Campus</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                        <button type="button" class="brutal-btn" onclick="copyServerAddress()">
+                            <span>PLAY.YPIMC.NET • 2027.06 開放</span>
+                        </button>
+                        <button type="button" class="brutal-btn" onclick="openTheaterModal('GZqicEcCrY0')">
+                            <span>▶ 觀看概念預告</span>
+                        </button>
+                    </div>
+
+                    <p class="footer-attribution">© 2026 YPIMC Project Team. 非官方學生與校友建築創作計畫。</p>
+                </div>
+
+                <div class="footer-right">
+                    <div class="footer-social-row">
+                        <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="Instagram (@ypimc.official)" title="Instagram (@ypimc.official)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="YouTube 概念展示" title="YouTube 概念展示">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=FOpiZEy4mGs" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="YouTube 建造紀錄片" title="《延平建造之路》紀錄片">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+                        </a>
+                    </div>
+
+                    <nav class="footer-quick-nav" aria-label="頁尾快速導覽">
+                        <a href="index.html">首頁</a>
+                        <a href="news.html">開發日誌</a>
+                        <a href="guides.html">校園指南</a>
+                        <a href="gallery.html">實景影音</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

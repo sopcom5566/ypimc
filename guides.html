@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校園指南與常見問題 | YPIMC 延平中學虛擬校園計畫</title>
+    <meta name="description" content="探索 YPIMC 1:1 延平中學虛擬校園建築導覽、二十萬方塊建造工藝、四季活動企劃、Minecraft Java 版連線資訊與常見問題 FAQ。">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310b981'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='central' font-family='sans-serif' font-weight='900' font-size='28' fill='%23032219'%3EYP%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container nav-bar">
+            <div class="nav-left">
+                <a href="index.html" class="brand-chip" aria-label="YPIMC 首頁">
+                    <span class="brand-cube" aria-hidden="true">YP</span>
+                    <span>YPIMC</span>
+                </a>
+                <nav class="nav-links" aria-label="主導覽列">
+                    <a href="index.html" class="nav-link" id="nav-home">首頁</a>
+                    <a href="news.html" class="nav-link" id="nav-news">開發日誌</a>
+                    <a href="guides.html" class="nav-link is-active" id="nav-guides">校園指南</a>
+                    <a href="gallery.html" class="nav-link" id="nav-gallery">實景影音</a>
+                </nav>
+            </div>
+
+            <div class="nav-right">
+                <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="social-square-btn ig" aria-label="YPIMC 官方 Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="social-square-btn yt" aria-label="YPIMC 官方 YouTube">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                </a>
+                <button type="button" class="server-ip-btn" onclick="copyServerAddress()">
+                    <span>YPIMC LIVE • 2027.06</span>
+                    <span class="server-ip-count" data-cd-pill>---天</span>
+                </button>
+                <button type="button" class="mobile-toggle-btn" id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer">
+            <nav class="mobile-nav-list" aria-label="行動版導覽">
+                <a href="index.html" class="nav-link"><span>首頁 HOME</span><span>›</span></a>
+                <a href="news.html" class="nav-link"><span>開發日誌 NEWS</span><span>›</span></a>
+                <a href="guides.html" class="nav-link is-active"><span>校園指南 GUIDES</span><span>›</span></a>
+                <a href="gallery.html" class="nav-link"><span>實景影音 GALLERY</span><span>›</span></a>
+            </nav>
+            <div class="mobile-drawer-actions">
+                <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="social-square-btn ig" aria-label="Instagram">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <button type="button" class="server-ip-btn" onclick="copyServerAddress()">
+                    <span>YPIMC LIVE • 2027.06</span>
+                    <span class="server-ip-count" data-cd-pill>---天</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================
+             1. VIBRANT PASTEL VOXEL TILE GRID (Origin Realms /guides Layout)
+             ================================================================= -->
+        <section class="section-block" style="padding-top: 3.5rem;">
+            <div class="container">
+                <div class="section-heading-center">
+                    <h1 class="section-title" style="font-size: clamp(2.1rem, 4.2vw, 3.1rem);">YPIMC 校園指南</h1>
+                    <p class="section-subtitle">
+                        點擊任一方塊主題卡片，立即於下方展開對應的 1:1 校園建築導覽、工程規模與開服連線說明。
+                    </p>
+                </div>
+
+                <div class="guides-grid" role="tablist" aria-label="校園指南主題牆">
+
+                    <!-- Tile 1: Main Gate -->
+                    <button type="button" class="guide-tile guide-tile-amber is-selected" data-guide="gate" onclick="selectGuideTopic('gate', true)">
+                        <svg class="guide-voxel-icon" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,14 84,31 50,48 16,31" fill="#fef3c7"/>
+                            <polygon points="16,31 50,48 50,86 16,69" fill="#f59e0b"/>
+                            <polygon points="84,31 50,48 50,86 84,69" fill="#b45309"/>
+                            <polygon points="16,44 50,61 50,67 16,50" fill="#ffffff"/>
+                            <polygon points="84,44 50,61 50,67 84,50" fill="#e4e4e7"/>
+                            <polygon points="62,48 72,43 72,73 62,78" fill="#fde047"/>
+                        </svg>
+                        <div class="guide-tile-label">
+                            <span class="guide-tile-tag">建築導覽 01</span>
+                            <div class="guide-tile-title">建國南路正門</div>
+                        </div>
+                    </button>
+
+                    <!-- Tile 2: Twin Teaching Buildings -->
+                    <button type="button" class="guide-tile guide-tile-emerald" data-guide="buildings" onclick="selectGuideTopic('buildings', true)">
+                        <svg class="guide-voxel-icon" viewBox="0 0 100 100" fill="none">
+                            <polygon points="36,18 62,31 36,44 10,31" fill="#d1fae5"/>
+                            <polygon points="10,31 36,44 36,84 10,71" fill="#059669"/>
+                            <polygon points="62,31 36,44 36,84 62,71" fill="#064e3b"/>
+                            <polygon points="66,26 90,38 66,50 42,38" fill="#ecfdf5"/>
+                            <polygon points="42,38 66,50 66,86 42,74" fill="#10b981"/>
+                            <polygon points="90,38 66,50 66,86 90,74" fill="#047857"/>
+                            <polygon points="42,50 66,62 66,67 42,55" fill="#ffffff"/>
+                            <polygon points="90,50 66,62 66,67 90,55" fill="#e4e4e7"/>
+                        </svg>
+                        <div class="guide-tile-label">
+                            <span class="guide-tile-tag">建築導覽 02</span>
+                            <div class="guide-tile-title">進英樓與昭陽樓</div>
+                        </div>
+                    </button>
+
+                    <!-- Tile 3: Courtyard & Track -->
+                    <button type="button" class="guide-tile guide-tile-sky" data-guide="courtyard" onclick="selectGuideTopic('courtyard', true)">
+                        <svg class="guide-voxel-icon" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,24 90,46 50,68 10,46" fill="#ef4444"/>
+                            <polygon points="50,32 76,46 50,60 24,46" fill="#10b981"/>
+                            <polygon points="50,37 66,46 50,55 34,46" fill="#fde047"/>
+                            <polygon points="10,46 50,68 50,78 10,56" fill="#b91c1c"/>
+                            <polygon points="90,46 50,68 50,78 90,56" fill="#7f1d1d"/>
+                        </svg>
+                        <div class="guide-tile-label">
+                            <span class="guide-tile-tag">建築導覽 03</span>
+                            <div class="guide-tile-title">操場與雙籃球場</div>
+                        </div>
+                    </button>
+
+                    <!-- Tile 4: Streetscape & Trees -->
+                    <button type="button" class="guide-tile guide-tile-teal" data-guide="streetscape" onclick="selectGuideTopic('streetscape', true)">
+                        <svg class="guide-voxel-icon" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,14 78,28 50,42 22,28" fill="#86efac"/>
+                            <polygon points="22,28 50,42 50,66 22,52" fill="#22c55e"/>
+                            <polygon points="78,28 50,42 50,66 78,52" fill="#15803d"/>
+                            <polygon points="43,62 50,66 50,86 43,82" fill="#92400e"/>
+                            <polygon points="57,62 50,66 50,86 57,82" fill="#78350f"/>
+                        </svg>
+                        <div class="guide-tile-label">
+                            <span class="guide-tile-tag">建築導覽 04</span>
+                            <div class="guide-tile-title">轉角街廓與林蔭</div>
+                        </div>
+                    </button>
+
+                    <!-- Tile 5: 200,000+ Blocks Craftsmanship -->
+                    <button type="button" class="guide-tile guide-tile-orange" data-guide="craftsmanship" onclick="selectGuideTopic('craftsmanship', true)">
+                        <svg class="guide-voxel-icon" viewBox="0 0 100 100" fill="none">
+                            <polygon points="34,42 54,52 34,62 14,52" fill="#fed7aa"/>
+                            <polygon points="14,52 34,62 34,84 14,74" fill="#fb923c"/>
+                            <polygon points="54,52 34,62 34,84 54,74" fill="#c2410c"/>
+                            <polygon points="66,42 86,52 66,62 46,52" fill="#fed7aa"/>
+                            <polygon points="46,52 66,62 66,84 46,74" fill="#fb923c"/>
+                            <polygon points="86,52 66,62 66,84 86,74" fill="#c2410c"/>
+                            <polygon points="50,18 70,28 50,38 30,28" fill="#fef08a"/>
+                            <polygon points="30,28 50,38 50,60 30,50" fill="#eab308"/>
+                            <polygon points="70,28 50,38 50,60 70,50" fill="#a16207"/>
+                        </svg>
+                        <div class="guide-tile-label">
+                            <span class="guide-tile-tag">工程規模</span>
+                            <div class="guide-tile-title">二十萬方塊工藝</div>
+                        </div>
+                    </button>
+
+                    <!-- Tile 6: Four Seasons & Events -->
+                    <button type="button" class="guide-tile guide-tile-coral" data-guide="seasons" onclick="selectGuideTopic('seasons', true)">
+                        <svg class="guide-voxel-icon" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,18 80,34 50,50 20,34" fill="#fecdd3"/>
+                            <polygon points="20,34 50,50 50,84 20,68" fill="#e11d48"/>
+                            <polygon points="80,34 50,50 50,84 80,68" fill="#9f1239"/>
+                            <polygon points="32,27 65,43 59,46 26,30" fill="#fde047"/>
+                            <polygon points="68,27 35,43 41,46 74,30" fill="#fde047"/>
+                            <polygon points="32,41 38,44 38,78 32,75" fill="#fde047"/>
+                            <polygon points="68,41 62,44 62,78 68,75" fill="#eab308"/>
+                        </svg>
+                        <div class="guide-tile-label">
+                            <span class="guide-tile-tag">動態企劃</span>
+                            <div class="guide-tile-title">四季與節慶彩蛋</div>
+                        </div>
+                    </button>
+
+                    <!-- Tile 7: Connection & Version -->
+                    <button type="button" class="guide-tile guide-tile-blue" data-guide="connection" onclick="selectGuideTopic('connection', true)">
+                        <svg class="guide-voxel-icon" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,16 82,33 50,50 18,33" fill="#e0f2fe"/>
+                            <polygon points="18,33 50,50 50,84 18,67" fill="#0284c7"/>
+                            <polygon points="82,33 50,50 50,84 82,67" fill="#075985"/>
+                            <polygon points="50,24 68,33 50,42 32,33" fill="#38bdf8"/>
+                            <polygon points="26,48 42,56 42,63 26,55" fill="#a7f3d0"/>
+                            <polygon points="26,59 42,67 42,74 26,66" fill="#fde047"/>
+                        </svg>
+                        <div class="guide-tile-label">
+                            <span class="guide-tile-tag">連線指南</span>
+                            <div class="guide-tile-title">版本與開服連線</div>
+                        </div>
+                    </button>
+
+                    <!-- Tile 8: Gameplay & Protection -->
+                    <button type="button" class="guide-tile guide-tile-lime" data-guide="gameplay" onclick="selectGuideTopic('gameplay', true)">
+                        <svg class="guide-voxel-icon" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,14 80,26 80,54 50,86 20,54 20,26" fill="#1e293b"/>
+                            <polygon points="50,21 73,31 73,52 50,77 27,52 27,31" fill="#4ade80"/>
+                            <polygon points="50,21 73,31 73,52 50,77" fill="#16a34a"/>
+                            <rect x="46" y="34" width="8" height="24" rx="2" fill="#ffffff"/>
+                            <rect x="38" y="42" width="24" height="8" rx="2" fill="#ffffff"/>
+                        </svg>
+                        <div class="guide-tile-label">
+                            <span class="guide-tile-tag">遊玩機制</span>
+                            <div class="guide-tile-title">互動與校園保護</div>
+                        </div>
+                    </button>
+
+                    <!-- Tile 9: Core Manifesto -->
+                    <button type="button" class="guide-tile guide-tile-cream" data-guide="manifesto" onclick="selectGuideTopic('manifesto', true)">
+                        <svg class="guide-voxel-icon" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,14 82,31 50,48 18,31" fill="#ffffff"/>
+                            <polygon points="18,31 50,48 50,84 18,67" fill="#f59e0b"/>
+                            <polygon points="82,31 50,48 50,84 82,67" fill="#b45309"/>
+                            <polygon points="50,24 66,32 50,40 34,32" fill="#10b981"/>
+                        </svg>
+                        <div class="guide-tile-label">
+                            <span class="guide-tile-tag">計畫初心</span>
+                            <div class="guide-tile-title">核心宣言與願景</div>
+                        </div>
+                    </button>
+
+                </div>
+
+                <!-- =============================================================
+                     2. ORIGIN REALMS SINGLE-TOPIC GUIDE ARTICLE READER
+                     ============================================================= -->
+                <article id="guide-reader-panel" class="guide-article-panel" aria-live="polite">
+                    <div class="guide-article-header">
+                        <div id="guide-reader-badge" class="guide-article-badge guide-tile-amber"></div>
+                        <div>
+                            <div id="guide-reader-eyebrow" class="guide-article-eyebrow">YPIMC CAMPUS GUIDE • 建築導覽 01</div>
+                            <h2 id="guide-reader-title" class="guide-article-title">建國南路正門與街廓</h2>
+                        </div>
+                    </div>
+
+                    <div class="guide-article-content">
+                        <div class="guide-article-text">
+                            <div id="guide-reader-paragraphs"></div>
+                            <ul id="guide-reader-specs" class="guide-spec-list"></ul>
+                        </div>
+
+                        <div class="guide-article-media">
+                            <figure id="guide-reader-figure" title="點擊開啟全螢幕實景燈箱">
+                                <img id="guide-reader-img" src="images/1.png" alt="建國南路正門實景截圖">
+                                <figcaption>
+                                    <span id="guide-reader-caption">01 / 04 • 暮色正門校舍實機光影截圖</span>
+                                    <strong style="color:var(--or-amber);">全螢幕放大 ↗</strong>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. FAQ ACCORDION SECTION
+             ================================================================= -->
+        <section class="section-block" id="faq" style="padding-top: 1.5rem;">
+            <div class="container-narrow">
+                <div class="section-heading-center">
+                    <h2 class="section-title">常見問題 FAQ</h2>
+                    <p class="section-subtitle">關於《YPIMC LIVE》開服時間、支援版本與遊玩機制的快速解答。</p>
+                </div>
+
+                <div class="faq-list">
+                    <!-- Q1 -->
+                    <div class="faq-card is-open">
+                        <button type="button" class="faq-btn" aria-expanded="true">
+                            <span>YPIMC LIVE 什麼時候開放？誰可以進來玩？</span>
+                            <span class="faq-plus" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-body">
+                            <div class="faq-body-inner">
+                                <p>
+                                    預計於 2027 年 6 月左右正式對外開放！無論你是延平在校生、準新生、畢業校友，或是一般對 Minecraft 建築有興趣的玩家，都歡迎屆時一起連線進入。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="faq-card">
+                        <button type="button" class="faq-btn" aria-expanded="false">
+                            <span>需要什麼版本的 Minecraft 才能連線？</span>
+                            <span class="faq-plus" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-body">
+                            <div class="faq-body-inner">
+                                <p>
+                                    目前預計支援 Minecraft Java 版（PC / Mac）。詳細版本號與正式連線 IP 將於 2027 年開服前夕透過官方社群與網站正式公布。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="faq-card">
+                        <button type="button" class="faq-btn" aria-expanded="false">
+                            <span>校舍建築已經完工了，目前團隊還在更新什麼內容？</span>
+                            <span class="faq-plus" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-body">
+                            <div class="faq-body-inner">
+                                <p>
+                                    1:1 校園主體結構已全面竣工，目前團隊會針對部分節日及活動（像是校慶、聖誕晚會等）進行限時裝飾與細節打磨。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="faq-card">
+                        <button type="button" class="faq-btn" aria-expanded="false">
+                            <span>進到伺服器後可以自由破壞或蓋方塊嗎？</span>
+                            <span class="faq-plus" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-body">
+                            <div class="faq-body-inner">
+                                <p>
+                                    我們還在構思最適合的互動與遊玩機制，希望能在完整保留校園建築的同時，帶給大家最有趣的體驗，敬請期待後續公告！
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared Coral-Orange Neo-Brutalist Footer -->
+    <footer class="site-footer-wrap">
+        <div class="container">
+            <div class="or-footer-card">
+                <div class="footer-left">
+                    <div class="footer-brand-row">
+                        <div class="footer-emblem" aria-hidden="true">YP</div>
+                        <div>
+                            <div class="footer-brand-title">YPIMC LIVE</div>
+                            <div class="footer-brand-sub">延平中學虛擬校園計畫 • 1:1 Minecraft Digital Campus</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                        <button type="button" class="brutal-btn" onclick="copyServerAddress()">
+                            <span>PLAY.YPIMC.NET • 2027.06 開放</span>
+                        </button>
+                        <button type="button" class="brutal-btn" onclick="openTheaterModal('GZqicEcCrY0')">
+                            <span>▶ 觀看概念預告</span>
+                        </button>
+                    </div>
+
+                    <p class="footer-attribution">© 2026 YPIMC Project Team. 非官方學生與校友建築創作計畫。</p>
+                </div>
+
+                <div class="footer-right">
+                    <div class="footer-social-row">
+                        <a href="https://www.instagram.com/ypimc.official/" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="Instagram (@ypimc.official)" title="Instagram (@ypimc.official)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=GZqicEcCrY0" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="YouTube 概念展示" title="YouTube 概念展示">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=FOpiZEy4mGs" target="_blank" rel="noopener noreferrer" class="brutal-icon-btn" aria-label="YouTube 建造紀錄片" title="《延平建造之路》紀錄片">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+                        </a>
+                    </div>
+
+                    <nav class="footer-quick-nav" aria-label="頁尾快速導覽">
+                        <a href="index.html">首頁</a>
+                        <a href="news.html">開發日誌</a>
+                        <a href="guides.html">校園指南</a>
+                        <a href="gallery.html">實景影音</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
